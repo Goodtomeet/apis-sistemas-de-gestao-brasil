@@ -1,0 +1,2542 @@
+[
+  {
+    "sistema": "Bling",
+    "grupo": "Sistemas de gestão (ERP)",
+    "tipo_api": "REST/JSON, API v3",
+    "acesso": "OAuth 2.0 (JWT)",
+    "oauth2": "sim",
+    "webhooks": "sim",
+    "ambiente_de_teste": "não",
+    "limites": "3 requisições por segundo e 120.000 por dia, por conta Bling, somando todos os apps e módulos. Acima disso a API responde 429. O IP pode ser bloqueado com 300 erros ou 600 requisições em 10 segundos, ou 20 pedidos de token em 60 segundos.",
+    "requisitos": "Plano Cobalto ou superior, segundo o Bling. Um aplicativo cadastrado na Central de Extensões (Área do Integrador): privado para operar só a sua conta, ou público para outras contas, com homologação e limite de 10 usuários até ser aprovado.",
+    "acesso_detalhe": "OAuth 2.0 com Authorization Code. O aplicativo recebe só os escopos marcados no cadastro, e você autoriza a instalação na sua conta. O Bling está trocando o token opaco por JWT (header enable-jwt): o token opaco já está descontinuado e a data de bloqueio ainda está em definição.",
+    "webhooks_detalhe": "Sim, por aplicativo: estoque, estoque virtual, produto, produto fornecedor, NF-e, NFC-e e pedido de venda (criado, alterado, excluído). Cada mensagem vem assinada com HMAC no header X-Bling-Signature-256. A ordem de entrega não é garantida, e o Bling reenvia quando o servidor não responde com 2xx.",
+    "ambiente_de_teste_detalhe": "Não encontramos sandbox separado. A referência tem um ambiente de teste da própria documentação, e apps públicos passam por uma API de homologação com uma sequência fixa de chamadas. Testes com dados reais acontecem numa conta Bling, com escopos limitados.",
+    "documentacao": "https://developer.bling.com.br",
+    "pagina": "https://www.goodtomeet.com.br/integracao-bling",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://developer.bling.com.br/aplicativos",
+        "o_que_confirma": "Cadastro de aplicativo, OAuth 2.0 (Authorization Code), escopos, revogação, app público com 10 usuários até a homologação",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.bling.com.br/migracao-jwt",
+        "o_que_confirma": "Token opaco descontinuado, migração para JWT com header enable-jwt, data de bloqueio em definição",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.bling.com.br/limites",
+        "o_que_confirma": "Limites: 3 requisições por segundo, 120.000 por dia por conta, regras de bloqueio de IP",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.bling.com.br/webhooks",
+        "o_que_confirma": "Webhooks por aplicativo, recursos disponíveis, assinatura HMAC, reenvio e entrega fora de ordem",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.bling.com.br/homologacao",
+        "o_que_confirma": "Homologação de apps públicos e API de homologação",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.bling.com.br/referencia",
+        "o_que_confirma": "Referência OpenAPI da API v3: rotas de NF-e, NFC-e, NFS-e (com cancelamento), contas, caixas, campos IBS/CBS, ambiente de teste da documentação",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.bling.com.br/boas-praticas",
+        "o_que_confirma": "Boas práticas: paginação, PUT e PATCH, segurança dos tokens",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://blog.bling.com.br/conheca-a-nova-versao-da-api-do-bling/",
+        "o_que_confirma": "API v3 com OAuth 2.0 no lugar da chave da v2, rotas renomeadas, acesso a partir do plano Cobalto",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://claude.com/marketplace/connectors/bling-mcp",
+        "o_que_confirma": "Bling MCP: conector MCP oficial do Bling, verificado, leitura e gravação",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://blog.bling.com.br/?p=21609",
+        "o_que_confirma": "Bling MCP incluído em todos os planos, dentro dos limites da API, gravação só com confirmação",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://blog.bling.com.br/assistente-de-ia/",
+        "o_que_confirma": "Assistente de IA do Bling com lista de espera e liberação gradual",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.bling.com.br/hc/pt-br/articles/24682410895895-Conhe%C3%A7a-a-Central-de-Extens%C3%B5es",
+        "o_que_confirma": "Central de Extensões: integrações, serviços e Minhas Instalações",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://blog.bling.com.br/bling-integracoes/",
+        "o_que_confirma": "Mais de 250 extensões, marketplaces (Mercado Livre, Shopee, Amazon, Magalu) e lojas virtuais",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://blog.bling.com.br/bling-integracao-com-a-shopee/",
+        "o_que_confirma": "Integração Shopee: vínculo de produtos, importação de pedidos, ajuste de estoque a cada venda",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.bling.com.br/hc/pt-br/articles/11144964899735-Curso-completo-Integra%C3%A7%C3%A3o-Mercado-Livre-Bling",
+        "o_que_confirma": "Integração nativa Mercado Livre + Bling",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.bling.com.br/hc/pt-br/articles/360051642334-Como-fazer-a-Concilia%C3%A7%C3%A3o-Banc%C3%A1ria-das-minhas-contas",
+        "o_que_confirma": "Conciliação bancária por importação de OFX em Financeiro, Caixas e Bancos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.bling.com.br/hc/pt-br/articles/34491885650839-Como-cadastrar-contas-financeiras-no-Bling",
+        "o_que_confirma": "Cadastro de contas financeiras, bancos para boleto via CNAB, conciliação automática da Bling Conta Digital",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://apps.shopify.com/app76902",
+        "o_que_confirma": "App do Bling na Shopify App Store: importa produtos e pedidos da Shopify, exporta produtos do Bling para a loja",
+        "conferido_em": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "sistema": "Conta Azul",
+    "grupo": "Sistemas de gestão (ERP)",
+    "tipo_api": "REST com JSON",
+    "acesso": "OAuth 2.0",
+    "oauth2": "sim",
+    "webhooks": "não",
+    "ambiente_de_teste": "não",
+    "limites": "600 requisições por minuto e 10 por segundo, por conta conectada do ERP. Acima disso a API responde 429 com o cabeçalho Retry-After, que indica quando tentar de novo.",
+    "requisitos": "Plano ativo do Conta Azul Pro (contas do Conta Azul Mais não autorizam integração via API), um app no Portal do Desenvolvedor (até 5 por conta) e a autorização de cada empresa: cada CNPJ autoriza separado. Uma integração de uso interno não precisa aparecer publicamente no ERP.",
+    "acesso_detalhe": "OAuth 2.0 com authorization code. O app é criado no Portal do Desenvolvedor (client_id e client_secret) e a empresa autoriza a conexão no login da Conta Azul, com o código de dois fatores. O token de acesso é renovado pelo refresh token e recebe permissão de administrador. A conexão pode ser revogada pela empresa, pelo suporte da Conta Azul ou pelo integrador.",
+    "webhooks_detalhe": "Não. A própria Conta Azul orienta a usar polling (consultas periódicas). Para isso há filtros por data de alteração em pessoas, vendas, produtos, receitas e despesas, e um endpoint que lista os eventos financeiros alterados num período.",
+    "ambiente_de_teste_detalhe": "Não há sandbox dedicado. O app de desenvolvimento traz uma conta de teste do Conta Azul Pro com dados fictícios e validade limitada, que pode ser estendida.",
+    "documentacao": "https://developers.contaazul.com/",
+    "pagina": "https://www.goodtomeet.com.br/integracao-conta-azul",
+    "conferido_em": "2026-11-25",
+    "fontes": [
+      {
+        "url": "https://developers.contaazul.com/introduction",
+        "o_que_confirma": "Visão geral da API: áreas cobertas, REST, JSON e OAuth 2.0",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/minimumrequirements",
+        "o_que_confirma": "Requisitos: REST, JSON, métodos HTTP, OAuth 2.0, OpenAPI, 600 por minuto e 10 por segundo por conta conectada",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/aboutapis",
+        "o_que_confirma": "Sem sandbox dedicado, sem webhooks (polling), sem SDK oficial",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/faq",
+        "o_que_confirma": "FAQ: limites, webhooks, conta de desenvolvimento com dados fictícios, autorização por empresa",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/whoisitfor",
+        "o_que_confirma": "Uso interno sem necessidade de aparecer publicamente no ERP",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/guide",
+        "o_que_confirma": "Portal do Desenvolvedor: apps de desenvolvimento e produção, client_id e client_secret, conta de teste do Conta Azul Pro",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/requestingcode",
+        "o_que_confirma": "Authorization code no login da Conta Azul; o app recebe permissão de administrador",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/changecode",
+        "o_que_confirma": "Troca do código por access token e refresh token",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/revokingaccess",
+        "o_que_confirma": "Revogação pela empresa, pelo suporte da Conta Azul ou pelo integrador",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/changelog",
+        "o_que_confirma": "Changelog: 429 com Retry-After, até 5 apps por conta, criação síncrona de contas, fim da API de protocolos, Captura, NFS-e, filtros por alteração",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/_spec/open-api-docs/open-api-invoice.yaml",
+        "o_que_confirma": "Especificação da API de notas fiscais: consulta de NF-e e NFS-e e XML pela chave; sem emissão e sem campos de IBS e CBS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/guide_what_is_mcp",
+        "o_que_confirma": "MCP da Conta Azul: consulta e registra, não exclui nem emite notas; conector no Claude e MCP para parceiros",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.contaazul.com/guide_mcp",
+        "o_que_confirma": "Conectar a Conta Azul ao Claude; app liberado para api-v2.contaazul.com/mcp",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://contaazul.com/desenvolvedores/",
+        "o_que_confirma": "Plano ativo necessário em produção, OAuth 2.0 + PKCE, ambiente de testes gratuito, tipos de integração",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.contaazul.com/hc/pt-br/articles/360028922991-Integra%C3%A7%C3%A3o-API-como-come%C3%A7ar-a-desenvolver-uma-integra%C3%A7%C3%A3o",
+        "o_que_confirma": "API só com Conta Azul Pro (Conta Azul Mais não autoriza) e código de dois fatores na autorização",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://guia-de-uso.tiflux.com/faq/duvidas-frequentes/configuracoes/geral/integracoes/conta-azul/kcs-erros-na-integracao-com-conta-azul-versao-descontinuada-da-api",
+        "o_que_confirma": "Erro “Esta versão foi descontinuada. Migre para a API v2.” em integrações v1 (fonte de terceiro)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://contaazul.com/integracoes/",
+        "o_que_confirma": "Mais de 100 integrações (e-commerce, marketplaces, conciliação, CRM, pagamentos)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://contaazul.com/blog/conta-azul-lanca-integracao-direta-com-a-shopee/",
+        "o_que_confirma": "Integração nativa com a Shopee: só Conta Azul Pro, vendas num sentido só",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.contaazul.com/hc/pt-br/articles/7499936771213-Integra%C3%A7%C3%A3o-banc%C3%A1ria-autom%C3%A1tica-quais-os-bancos-homologados-na-Conta-Azul",
+        "o_que_confirma": "Integração bancária automática: Open Finance ou API do banco, bancos homologados, OFX",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/conta-azul/",
+        "o_que_confirma": "Pluga: contas a receber, contas a pagar, vendas e contatos no Conta Azul sem código",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://contaazul.com/funcionalidades/conta-azul-ia/",
+        "o_que_confirma": "Conta Azul IA: leitura de boletos e faturas, conciliação, alertas, incluído no plano",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://contaazul.com/reforma-tributaria/",
+        "o_que_confirma": "A Conta Azul afirma que o ERP já emite NF-e e NFS-e com IBS e CBS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.contaazul.com/hc/pt-br/articles/7499936771213-Integra%C3%A7%C3%A3o-banc%C3%A1ria-autom%C3%A1tica-quais-os-bancos-homologados-na-Conta-Azul",
+        "o_que_confirma": "Lista de bancos homologados; BTG Pactual, Cora e parte do Inter por API (D-1), os demais por Open Finance (D-2); OFX para bancos fora da lista",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://developers.contaazul.com/introduction",
+        "o_que_confirma": "A API cobre contas a pagar e a receber, baixas e conciliações (resposta sobre conciliação bancária)",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://contaazul.com/contadores/",
+        "o_que_confirma": "Conta Azul Mais para contadores e BPO financeiro, com captura de NF-e, NFS-e, NFC-e e CT-e da carteira; Conta Azul Pro para empresas",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://ajuda.contaazul.com/hc/pt-br/articles/360028922991-Integra%C3%A7%C3%A3o-API-como-come%C3%A7ar-a-desenvolver-uma-integra%C3%A7%C3%A3o",
+        "o_que_confirma": "Somente contas do Conta Azul Pro autorizam integração via API; contas Conta Azul Mais não",
+        "conferido_em": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "sistema": "Omie",
+    "grupo": "Sistemas de gestão (ERP)",
+    "tipo_api": "POST com JSON ou SOAP",
+    "acesso": "App key e app secret",
+    "oauth2": "não",
+    "webhooks": "sim",
+    "ambiente_de_teste": "sim",
+    "limites": "960 requisições por minuto por IP e 240 por minuto por IP, app key e método, com até 4 chamadas simultâneas por método (alguns métodos aceitam só uma). Dez requisições com erro seguidas no mesmo método geram bloqueio temporário, e a mesma consulta repetida em seguida só traz dados na primeira vez. Listagens trazem até 100 registros por página. Aplicativos de teste e do plano gratuito têm limite diário bem menor.",
+    "requisitos": "Conta Omie ativa e um usuário administrador. Para integração direta (sistema próprio ou de terceiro não homologado), o adicional APIs Omie contratado na Omie.Store para cada aplicativo. Apps comprados na Omie.Store, integração bancária via API e Omie.PDV ficam fora dessa regra.",
+    "acesso_detalhe": "App key e app secret do aplicativo da empresa no Omie. Só um usuário administrador vê e gera a chave, na área Developer ou em Meus Aplicativos. Gerar uma chave nova derruba a antiga, e todas as integrações com a chave anterior param.",
+    "webhooks_detalhe": "Sim. Um administrador cadastra a URL do endpoint na área Developer e escolhe os eventos (por exemplo produto.alterado). O Omie envia por POST, em ordem, repete quando o endpoint não responde com sucesso e guarda o que falhou numa fila de reenvio.",
+    "ambiente_de_teste_detalhe": "Sim, na prática: o Aplicativo Teste é gratuito, vem com dados de demonstração e tem validade limitada, que o suporte pode estender. Cada método pode ser testado no próprio portal (“Teste agora mesmo”), com limite diário reduzido.",
+    "documentacao": "https://developer.omie.com.br/service-list/",
+    "pagina": "https://www.goodtomeet.com.br/integracao-omie",
+    "conferido_em": "2026-11-25",
+    "fontes": [
+      {
+        "url": "https://developer.omie.com.br/",
+        "o_que_confirma": "Portal do desenvolvedor: APIs em SOAP ou JSON, chave do aplicativo, webhooks",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.omie.com.br/service-list/",
+        "o_que_confirma": "Lista de serviços da API (todos v1), incluindo IBS e CBS, Obter Documentos e Painel do Contador",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/5412721-caracteristicas-e-recomendacoes-das-apis-do-omie",
+        "o_que_confirma": "Só POST, GET devolve 400, sem REST por enquanto, REST com Swagger em desenvolvimento",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/8112984-limites-de-consumo-da-api-do-omie",
+        "o_que_confirma": "Limites de consumo: 960 e 240 por minuto, 4 simultâneas, bloqueio, 100 registros por página, apps Trial e FIT",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/499061-obtendo-a-chave-de-acesso-para-integracoes-de-api",
+        "o_que_confirma": "App key e app secret só para administradores; gerar nova chave derruba as integrações com a antiga",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/15959035-comunicado-novas-regras-de-uso-de-apis",
+        "o_que_confirma": "Novas regras de uso de APIs (14/09/2026): adicional APIs Omie por aplicativo; exceções Omie.Store, bancos e Omie.PDV",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/5412754-utilizando-os-webhooks-no-omie",
+        "o_que_confirma": "Webhooks: configuração por administrador na área Developer, exemplo produto.alterado",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/9565655-caracteristicas-e-recomendacoes-dos-webhooks",
+        "o_que_confirma": "Webhooks: POST em ordem, novas tentativas e fila de reenvio (DLQ)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/5412699-criando-seu-aplicativo-para-testar-as-apis",
+        "o_que_confirma": "Aplicativo Teste gratuito com dados de demonstração e validade limitada",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/5412731-acessando-a-documentacao-e-testando-as-apis",
+        "o_que_confirma": "Testes no portal (“Teste agora mesmo”) e paginação das listagens",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/collections/3045828-apis",
+        "o_que_confirma": "Central de ajuda APIs e Webhooks: exemplos de contas a pagar e a receber, Pix, boleto, faturamento de OS e contratos em lote, importação de NF-e",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://app.omie.com.br/api/v1/produtos/pedido/",
+        "o_que_confirma": "API de pedido de venda: grupos ibs_cbs, ibs e cbs preenchidos pelo cenário fiscal",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://app.omie.com.br/api/v1/produtos/icbscst/",
+        "o_que_confirma": "API com a lista de CST do IBS e da CBS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://app.omie.com.br/api/v1/produtos/pedidovendafat/",
+        "o_que_confirma": "Faturamento de pedidos: FaturarPedidoVenda e CancelarPedidoVenda",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://app.omie.com.br/api/v1/produtos/dfedocs/",
+        "o_que_confirma": "Obter Documentos: XML e PDF de NF-e, CT-e e cupom fiscal",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/498875-faturando-e-emitindo-a-nota-fiscal-nf-e",
+        "o_que_confirma": "Faturar o pedido envia a emissão da NF-e para a Sefaz",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/498869-cancelando-um-pedido-de-venda",
+        "o_que_confirma": "Cancelar pedido faturado cancela a NF-e na Sefaz, dentro das regras e prazos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/17173343-conectando-o-omie-a-um-assistente-de-ia-mcp",
+        "o_que_confirma": "MCP oficial: OAuth 2.1, ChatGPT e Claude, consulta, registra e fatura; pacote de APIs para empresas com mensalidade",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.omie.com.br/ia/",
+        "o_que_confirma": "Agentes de IA no ERP (cobrança, fluxo de caixa, conciliação, resultados), sem custo adicional",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.omie.com.br/omie-hub/index.md",
+        "o_que_confirma": "Omie.Hub: marketplaces, lojas virtuais e logística ligados ao ERP",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.omie.com.br/integracoes/index.md",
+        "o_que_confirma": "Integrações do Omie: Omie.Hub e Omie.Store",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.omie.com.br/blog/como-conectar-outras-ferramentas-ao-erp-omie-via-pluga/",
+        "o_que_confirma": "Pluga conecta o Omie a outras ferramentas (contas a receber, cadastros, CRM)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.omie.com.br/",
+        "o_que_confirma": "Omie: sistema 100% na nuvem para pequenas e médias empresas; financeiro, compras, estoque, CRM, vendas e serviços; NF-e, NFS-e e NFC-e; integração com o escritório contábil",
+        "conferido_em": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "sistema": "Sankhya",
+    "grupo": "Sistemas de gestão (ERP)",
+    "tipo_api": "REST/JSON com OpenAPI em api.sankhya.com.br",
+    "acesso": "OAuth 2.0 e X-Token",
+    "oauth2": "sim",
+    "webhooks": "não",
+    "ambiente_de_teste": "sim",
+    "limites": "Até 1.000 requisições por minuto no Gateway (produção e sandbox), requisições de até 10 MB e até 2 minutos de processamento no ambiente do cliente; acima disso a API devolve 504. Quem ignora os limites pode ter o acesso bloqueado temporariamente. Notas com muitos itens podem estourar o tempo, e a Sankhya recomenda enviar menos itens por chamada e incluir o resto à parte.",
+    "requisitos": "Sankhya Om 4.16 ou superior (tela Configurações Gateway); algumas APIs pedem mais, como 4.31 para cálculo de impostos, 4.32 para NFS-e tomadas e 4.34 para pedidos de venda. Um administrador da empresa cria a solução privada e o componente no Portal do Desenvolvedor e convida o desenvolvedor externo, que precisa de cadastro aprovado no Programa Sankhya Developer. Em rede restrita, os IPs do Gateway liberados no firewall.",
+    "acesso_detalhe": "OAuth 2.0 client credentials. O componente de integração criado no Portal do Desenvolvedor gera client ID e client secret (produção e sandbox), e a empresa gera o X-Token na tela Configurações Gateway do Sankhya Om, ligado a um usuário de integração. O login antigo com appkey e token ficou disponível só até 31/03/2026.",
+    "webhooks_detalhe": "Não. Segundo o FAQ da Sankhya, as APIs só respondem a chamadas e não há serviço de retorno ativo. Para saber o que mudou, a integração consulta com filtros (por exemplo, data de alteração) ou usa o serviço legado de log de alterações. Um add-on feito no Add-on Studio pode reagir a gravações no Sankhya Om e avisar sistemas externos.",
+    "ambiente_de_teste_detalhe": "Sim. Ambiente próprio (api.sandbox.sankhya.com.br), com client ID e client secret de sandbox e um token gerado como ambiente de teste no Sankhya Om. Token de sandbox não funciona com chaves de produção, e vice-versa.",
+    "documentacao": "https://developer.sankhya.com.br/reference/guia-integracao",
+    "pagina": "https://www.goodtomeet.com.br/integracao-sankhya",
+    "conferido_em": "2026-11-25",
+    "fontes": [
+      {
+        "url": "https://developer.sankhya.com.br/reference/guia-integracao",
+        "o_que_confirma": "Guia de Integração: solução privada, convite ao desenvolvedor externo, client ID e secret de produção e sandbox, X-Token na tela Configurações Gateway, usuário de integração",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/post_authenticate",
+        "o_que_confirma": "Autenticação OAuth 2.0 client credentials com X-Token; servidores api.sankhya.com.br e api.sandbox.sankhya.com.br; documentação em OpenAPI",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/changelog/novo-fluxo-de-autenticacao-com-oauth-20",
+        "o_que_confirma": "OAuth 2.0 substitui appkey e token; serviço login disponível até 31/03/2026",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/changelog/novas-apis",
+        "o_que_confirma": "Novas APIs REST com contrato OpenAPI; APIs legadas sem novidades e em processo de descontinuação",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/boas-pr%C3%A1ticas-para-integra%C3%A7%C3%A3o",
+        "o_que_confirma": "Limites do Gateway: 1.000 requisições por minuto, 10 MB, 2 minutos no ambiente do cliente; bloqueio temporário; integração via banco de dados fora das diretrizes; notas com muitos itens",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/faq-1",
+        "o_que_confirma": "Gateway obrigatório para novas integrações desde 01/02/2023, cloud e on premise; token na tela Configurações Gateway (4.16); sem serviço de retorno ativo",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/c%C3%B3digos-de-retorno-da-api",
+        "o_que_confirma": "Códigos de retorno: 504 quando o processamento passa de 2 minutos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/requisi%C3%A7%C3%B5es-via-gateway",
+        "o_que_confirma": "API legada por serviço (serviceName), módulos MGE e MGECOM, faturamento SelecaoDocumentoSP.faturar",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/docs/api-de-servi%C3%A7os",
+        "o_que_confirma": "API de Serviços: chamadas POST e GET com JSON ou XML; dicionário de dados no Sankhya Om",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/llms.txt",
+        "o_que_confirma": "Índice da referência da API: financeiro, estoque, produtos, preços, clientes, pedidos, NF-e, NFC-e, CF-e/SAT, NFS-e, logística, RH e API legada (log de alterações)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/postnfe",
+        "o_que_confirma": "Inclusão de NF-e já autorizada externamente (ex.: Magis5, Mercado Livre Full), com XML, sem transmissão à Sefaz; grupo reformaTributaria com IBS, CBS e IS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/addpedido",
+        "o_que_confirma": "Incluir pedido de venda (versão mínima 4.34), com classificação tributária e alíquotas de IBS e CBS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/post_v1-fiscal-servicos-tomados-nfse",
+        "o_que_confirma": "Importação de NFS-e de serviços tomados (a partir da 4.32), com chave contra duplicidade",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/post_v1-fiscal-impostos-calculo",
+        "o_que_confirma": "Cálculo de impostos em vendas (a partir da 4.31), com regras já parametrizadas no Sankhya Om",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/getdanfebycodigonota",
+        "o_que_confirma": "PDF do DANFE de NF-e autorizada, por NUNOTA ou chave de acesso",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/post_faturamovimento",
+        "o_que_confirma": "Faturamento de pedido pela API legada gera a nota conforme a TOP configurada",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/camada-de-autoriza%C3%A7%C3%A3o-para-api",
+        "o_que_confirma": "Camada de autorização: acesso a serviços da API conforme as telas liberadas ao usuário",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/gerando-tokens-de-integra%C3%A7%C3%A3o-no-sankhyaom",
+        "o_que_confirma": "Geração do token no Sankhya Om e IPs do Gateway a liberar no firewall",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.sankhya.com.br/hc/pt-br/articles/10007620733463-Configura%C3%A7%C3%B5es-Gateway",
+        "o_que_confirma": "Tela Configurações Gateway (4.16): libera e desativa aplicações, revoga o token, usuário de integração",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/reference/como-iniciar-uma-integracao-com-a-sankhya",
+        "o_que_confirma": "Área do Desenvolvedor exclusiva para clientes, parceiros e desenvolvedores credenciados; nos outros casos o cliente gera as chaves",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/docs/como-obter-acesso-como-desenvolvedor-externo",
+        "o_que_confirma": "Desenvolvedor externo: cadastro no Programa Sankhya Developer e convite pelo cliente",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/docs/07_listeners",
+        "o_que_confirma": "Add-on Studio: @Listener reage a gravações e pode notificar sistemas externos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.sankhya.com.br/docs/marketplace",
+        "o_que_confirma": "Marketplace Sankhya: soluções de parceiros, instalação por Minhas Soluções ou Configurações Gateway",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://startups.com.br/negocios/ma/sankhya-compra-magis5-e-aposta-em-integracao-nativa-para-e-commerce/",
+        "o_que_confirma": "Sankhya compra a Magis5 (16/04/2026): Amazon, Mercado Livre, Magalu e Shopee, incorporada ao ERP",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.sankhya.com.br/inteligencia-artificial/bia/",
+        "o_que_confirma": "BIA: camada de IA no ERP com agentes de atendimento, tickets, base de conhecimento e construtor de telas; ERP 100% web e mobile; áreas do ERP",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.infomoney.com.br/?p=3108888",
+        "o_que_confirma": "Deploy Agent, agente de IA para implantação do ERP, integrado à BIA (18/11/2025)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.sankhya.com.br/hc/pt-br/articles/42427485260695-Como-obter-acesso-%C3%A0-API-do-Ploomes",
+        "o_que_confirma": "Ploomes documentado na central de ajuda da Sankhya (ecossistema Sankhya)",
+        "conferido_em": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "sistema": "Tiny (Olist ERP)",
+    "grupo": "Sistemas de gestão (ERP)",
+    "tipo_api": "REST/JSON, API v3",
+    "acesso": "OAuth 2.0",
+    "oauth2": "sim",
+    "webhooks": "sim",
+    "ambiente_de_teste": "não",
+    "limites": "Por minuto e por conta, somando todos os apps: 30 leituras e 30 escritas no plano Construa, até 140 leituras e 100 escritas nos planos maiores. A API devolve os headers X-RateLimit-Limit, X-RateLimit-Remaining e X-RateLimit-Reset. Limite adicional só pode ser contratado no plano Protagonize.",
+    "requisitos": "Plano Construa ou superior e a extensão Gestão de Aplicativos instalada. Cada conta pode ter até 5 aplicativos. Na v3 só existem aplicativos privados por enquanto: uso na própria conta não precisa de homologação.",
+    "acesso_detalhe": "OAuth 2.0 (Authorization Code, padrão OpenID Connect). Você cria um aplicativo na sua conta, marca por módulo o que ele pode ler, incluir, editar ou excluir, e autoriza com o seu login. O token de acesso vale 4 horas e o refresh token vale 1 dia, então a integração renova o acesso sozinha. Gerar novas chaves invalida as antigas.",
+    "webhooks_detalhe": "Sim, com limites. Pelo aplicativo Webhooks, disponível em planos específicos, o Tiny avisa sobre lançamentos de estoque, notas autorizadas, vendas criadas ou alteradas e pedidos enviados, e reenvia até 10 vezes se não receber HTTP 200. Não dá para criar webhooks por aplicativo. Para o resto, a integração consulta por data de alteração (o GET /estoque aceita dataAlteracao).",
+    "ambiente_de_teste_detalhe": "Não encontramos sandbox público. Parceiros que vão homologar uma solução recebem uma conta de testes (plano Parceiros). Para uma integração só da sua conta, não há ambiente de teste separado documentado.",
+    "documentacao": "https://api-docs.erp.olist.com",
+    "pagina": "https://www.goodtomeet.com.br/integracao-tiny",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://api-docs.erp.olist.com/llms.txt",
+        "o_que_confirma": "Índice da Olist ERP API v3: módulos, rotas de notas, extrato bancário, expedição, CRM",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/documentacao/comecando/autenticacao",
+        "o_que_confirma": "OAuth 2.0 via accounts.tiny.com.br, token de acesso de 4 horas, refresh token de 1 dia",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/documentacao/comecando/criando-um-aplicativo",
+        "o_que_confirma": "Criação do aplicativo na conta, permissões, URL de redirecionamento, chaves",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/documentacao/comecando/limites-de-consulta",
+        "o_que_confirma": "Limite por minuto e por conta, headers X-RateLimit",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/documentacao/webhooks/webhooks",
+        "o_que_confirma": "Aplicativo Webhooks em planos específicos, 4 tipos de notificação, até 10 reenvios",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/documentacao/clientes/orientacoes",
+        "o_que_confirma": "Uso na própria conta sem homologação, aplicativo privado",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/documentacao/parceiros/homologacao",
+        "o_que_confirma": "Homologação de parceiros, conta de testes (plano Parceiros), só apps privados na v3",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/changelog/versao-3-1",
+        "o_que_confirma": "Versão 3.1 (janeiro de 2026): paridade com a v2, campos IBS/CBS nos itens da nota, cancelamento por XML",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/changelog/versao-3-1-10",
+        "o_que_confirma": "Versão 3.1.10 (setembro de 2026): extrato bancário, conciliação, GET /estoque com dataAlteracao",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/changelog/versao-3-1-20",
+        "o_que_confirma": "Versão 3.1.20 (novembro de 2026): data limite de despacho dos pedidos de marketplace",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/api-reference/notas/cancelar-nota-fiscal-na-sefaz",
+        "o_que_confirma": "Cancelamento de NF-e e NFC-e na Sefaz pela API",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api-docs.erp.olist.com/api-v2/introducao",
+        "o_que_confirma": "API v2 com token fixo, sem atualizações nem recursos novos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.olist.com/hubs-e-plataformas-via-api/aplicativos-api-v3-configuracoes-e-utilizacao",
+        "o_que_confirma": "API v3 a partir do plano Construa, extensão Gestão de Aplicativos, até 5 apps, limites por plano, limite adicional só no Protagonize",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.olist.com/plano-e-mensalidade/novo-modelo-de-precos-do-erp-olist",
+        "o_que_confirma": "Lis, a IA do Olist ERP, com créditos em todos os planos a partir de 1/6/2026",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.olist.com/sobre-os-agentes-de-ia/como-funcionam-os-creditos-dos-agentes-de-ia-da-olist-e-como-contratar",
+        "o_que_confirma": "Créditos da Lis: consultas, relatórios e automações",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tiny.com.br/",
+        "o_que_confirma": "Marca Olist Tiny, mais de 100 integrações, Mercado Livre, Shopee, Amazon, TikTok Shop, API a partir do plano Construa, conciliação bancária no Construa",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.baguete.com.br/noticias/29/10/2021/olist-compra-tiny-e-vnda",
+        "o_que_confirma": "Olist compra 100% do Tiny (outubro de 2021), fundado em 2012, sede em Bento Gonçalves (RS)",
+        "conferido_em": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "sistema": "TOTVS",
+    "grupo": "Sistemas de gestão (ERP)",
+    "tipo_api": "REST/JSON no servidor de cada instalação",
+    "acesso": "Usuário de integração e token JWT",
+    "oauth2": "sim",
+    "webhooks": "não",
+    "ambiente_de_teste": "não",
+    "limites": "Não há limite único publicado. A capacidade é a do servidor do cliente: o número de threads REST (chave Instances do appserver.ini) e as licenças TOTVS I disponíveis.",
+    "requisitos": "Serviço REST habilitado no appserver.ini (HTTPV11, HTTPREST e HTTPURI) e publicado por HTTPS. No TOTVS Cloud, a alteração do appserver.ini é pedida ao suporte Cloud da TOTVS. Cada thread REST consome uma licença TOTVS I, a não ser que o consumo sob demanda (Stateless) esteja ligado. Para APIs próprias, alguém que programe em AdvPL ou TLPP compila a API no ambiente: a TI do cliente, a franquia TOTVS ou um consultor. No Winthor, a integração com terceiros passa por homologação e não pode usar objetos internos do banco de dados.",
+    "acesso_detalhe": "Protheus: autenticação Basic ou token JWT pelo endpoint /api/oauth2/v1/token, com um usuário do Protheus; desde a 12.1.2410 dá para limitar as APIs de cada usuário (cSecurity nas APIs próprias, ponto de entrada LOADREST nas padrão). RM: Basic ou Bearer token (api/connect/token). TOTVS Fluig: OAuth com chaves de um usuário aplicativo.",
+    "webhooks_detalhe": "Não encontramos webhook genérico de eventos no Protheus. A troca de eventos entre sistemas usa a Mensagem Padronizada (EAI), configurada no ambiente do cliente, ou o TOTVS iPaaS. Webhooks aparecem só em rotinas específicas, como o retorno online de bancos no financeiro.",
+    "ambiente_de_teste_detalhe": "Não há sandbox público. Os testes rodam num ambiente de homologação do próprio cliente; a TOTVS orienta a testar sempre em base de homologação antes de integrar.",
+    "documentacao": "https://github.com/totvs/ttalk-standard-message",
+    "pagina": "https://www.goodtomeet.com.br/integracao-totvs",
+    "conferido_em": "2026-11-25",
+    "fontes": [
+      {
+        "url": "https://github.com/totvs/ttalk-standard-message",
+        "o_que_confirma": "Catálogo oficial T-Talk em OpenAPI: 489 contratos em jsonschema/apis; 125 com Protheus, 199 com RM, 7 com Winthor; servidores no formato {{host}}/api/...",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://api.totvs.com.br/",
+        "o_que_confirma": "Portal API Reference (TOTVS Developers): respondeu 503 em 25/11/2026",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://web.archive.org/web/20260613130234/https://api.totvs.com.br/",
+        "o_que_confirma": "Cópia do portal API Reference (13/06/2026): catálogo vem do repositório ttalk-standard-message; link para habilitar os serviços REST no produto",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56867274105875",
+        "o_que_confirma": "APIs padrão/nativas da TOTVS listadas no API Reference",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56892113025043",
+        "o_que_confirma": "APIs padrão podem não atender; integração própria pelo REST do Protheus exige AdvPL",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56892690712595",
+        "o_que_confirma": "APIs de faturamento do Protheus: transportadora, cliente/fornecedor, limite de crédito, condição de pagamento, comissão, tabela de preços, vendedor, impostos do pedido",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56864133617683",
+        "o_que_confirma": "Configuração básica REST do Protheus: appserver.ini (HTTPV11, HTTPREST, HTTPURI), SECURITY, Instances",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56866419479955",
+        "o_que_confirma": "Consumo de licença TOTVS I por thread REST; consumo sob demanda com Stateless; EAI em SOAP ou REST",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56865904427411",
+        "o_que_confirma": "Token JWT no Protheus: POST /api/oauth2/v1/token com usuário e senha, HTTPS recomendado",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56863552595859",
+        "o_que_confirma": "JWT no REST do Protheus: validade de curta duração e refresh token",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56865025744659",
+        "o_que_confirma": "Restringir APIs por usuário: cSecurity nas APIs próprias e LOADREST nas padrão (a partir da 12.2410)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56865170775955",
+        "o_que_confirma": "APIs Protheus no TOTVS Cloud: guia de implementação, API Reference e configuração REST",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56857113257491",
+        "o_que_confirma": "Clientes no TOTVS Cloud pedem alteração do appserver.ini ao suporte Cloud",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56889384876307",
+        "o_que_confirma": "API REST que chama rotina automática (ExecAuto) do pedido de venda",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56838169593875",
+        "o_que_confirma": "RM: autenticação Basic e Bearer token (api/connect/token)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56864713004179",
+        "o_que_confirma": "Winthor: integração com terceiros por API e web service, homologação, proibido usar objetos internos, teste em base de homologação",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56893928862483",
+        "o_que_confirma": "Winthor: APIs de pedido de venda usadas com VTEX e integrações próprias",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56863888735635",
+        "o_que_confirma": "Winthor: rotina 801 atualiza as APIs da integração VTEX",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56891164098323",
+        "o_que_confirma": "TOTVS Fluig: OAuth Application e usuário aplicativo com access token e token secret",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56891893485971",
+        "o_que_confirma": "Protheus: preparação do documento de saída no faturamento; transmissões, DANFE e XML com a equipe de documentos eletrônicos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56892858061203",
+        "o_que_confirma": "Reforma tributária no Protheus: Configurador de Tributos (CFGTRIB), FISA170, IBS e CBS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56891658751507",
+        "o_que_confirma": "TSS, transmissão de documentos eletrônicos, atualizado para IBS e CBS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56864872359187",
+        "o_que_confirma": "TOTVS iPaaS com VTEX e Shopify para Winthor, TOTVS Moda e Protheus",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/56862919393299",
+        "o_que_confirma": "Webhook em rotina específica: Banco do Brasil no financeiro do Protheus (FINA715/FINA893)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.totvs.com/totvs-ipaas/",
+        "o_que_confirma": "TOTVS iPaaS: mapas de integração pré-construídos, integração com qualquer API pública, monitoramento",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.totvs.com/seja-um-parceiro/",
+        "o_que_confirma": "Rede de franquias e canais TOTVS em todos os estados; integração homologada de parceiros",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.totvs.com/sistema-de-gestao/totvs-backoffice-linha-protheus/",
+        "o_que_confirma": "TOTVS Backoffice Linha Protheus: ERP da TOTVS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.totvs.com/inteligencia-artificial/",
+        "o_que_confirma": "LYNN, IA própria da TOTVS, e agentes integrados aos ERPs",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.letsmoney.com.br/ia/totvs-agentes-ia-backoffice-protheus/",
+        "o_que_confirma": "Protheus 12.1.2610 com agentes de crédito, fornecedores e classificação fiscal (28/10/2026)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centraldeatendimento.totvs.com/hc/pt-br/articles/51306200546067",
+        "o_que_confirma": "Carol, assistente virtual dentro do Protheus",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tdn.totvs.com/",
+        "o_que_confirma": "TDN (documentação técnica): acesso bloqueado (403) em 25/11/2026",
+        "conferido_em": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "sistema": "Magalu",
+    "grupo": "Marketplaces",
+    "tipo_api": "REST/JSON, Open API Magalu em api.magalu.com",
+    "acesso": "OAuth 2.0 (ID Magalu)",
+    "oauth2": "sim",
+    "webhooks": "sim",
+    "ambiente_de_teste": "sim",
+    "limites": "Por módulo, por minuto e por seller. Exemplos: cadastro de produtos 650, consulta de produtos 550, preços 850, cadastro de estoque 650, consulta de pedidos e de entregas 850, consulta de notas fiscais 850, SAC de 100 a 200, cadastro em perguntas e respostas 50. Acima disso a API responde 429.",
+    "requisitos": "Uma loja ativa no Marketplace Magalu, uma conta no ID Magalu e um client com os escopos certos. Diferente da Shopee, não encontramos na documentação um cadastro de parceiro ou uma aprovação de perfil para integradoras: qualquer conta ID Magalu cria um client. Alguns escopos, porém, exigem aprovação administrativa do Magalu (a documentação cita o de scores do seller), e incluir escopos novos pode passar por análise de conformidade.",
+    "acesso_detalhe": "OAuth 2.0 com Authorization Code pelo ID Magalu. A integração é um client criado com a ferramenta de linha de comando IDM, que gera client_id e client_secret e declara os escopos. A loja autoriza numa tela de consentimento do ID Magalu, com a conta da pessoa jurídica; consente quem tem acesso ao cadastro da loja no ID Magalu, por padrão os responsáveis legais. O access token dura até 2 horas e é renovado com o refresh token.",
+    "webhooks_detalhe": "Sim. A inscrição é por seller, com os tópicos escolhidos, por exemplo orders_order (pedido novo ou aprovado) e orders_delivery (entrega aprovada, faturada, despachada, entregue ou cancelada). A mensagem só avisa o que mudou e traz o endereço do recurso; os dados vêm de uma consulta à API. Na versão v1 a URL precisa ser HTTPS, e cada mensagem vem assinada com HMAC-SHA256 no header X-Signature-256.",
+    "ambiente_de_teste_detalhe": "Sim, liberado por módulos: um canal de sandbox do Magalu em api-sandbox.magalu.com, com um seller fictício criado num onboarding de teste, para criar pedidos de teste, enviar NF-e e testar promoções e SAC. Os dados são apagados a cada três meses.",
+    "documentacao": "https://developers.magalu.com/docs",
+    "pagina": "https://www.goodtomeet.com.br/integracao-magalu",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://developers.magalu.com/llms.txt",
+        "o_que_confirma": "Índice das APIs públicas com specs OpenAPI, base api.magalu.com e services.magalu.com, OAuth 2.0 Authorization Code via ID Magalu, token de cerca de 7200 segundos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/first-steps/magalu-platform",
+        "o_que_confirma": "Plataforma Magalu: OAuth2 pelo ID Magalu, notificações, API multicanal (hoje só o canal Magazine Luiza)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/first-steps/create-an-application/create-application",
+        "o_que_confirma": "Criação do client com o IDM, client_id e client_secret, escopos que exigem aprovação (APPROVAL REQUIRED, scores), análise de conformidade",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/first-steps/create-an-application/authentication-authorization",
+        "o_que_confirma": "Consentimento do seller com conta de pessoa jurídica, código de 10 minutos, refresh token",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/apis/faq/onboarding",
+        "o_que_confirma": "FAQ: responsáveis legais consentem, migração das integradoras e sellers da Integracommerce até setembro de 2025, roadmap Netshoes",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/apis/faq/products",
+        "o_que_confirma": "FAQ: SKUs da Integracommerce migrados para a Open API",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/apis/faq/pedidos",
+        "o_que_confirma": "FAQ: XML da NF-e obrigatório para faturar, validação assíncrona na Sefaz, exceções, webhooks por seller",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/development-guide/rate-limit",
+        "o_que_confirma": "Rate limit por módulo, por minuto e por seller; resposta 429",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/development-guide/webhooks",
+        "o_que_confirma": "Webhooks: mensagem só notifica, status CREATION/UPDATE/DELETION, v1 com HTTPS e HMAC-SHA256",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/apis/orders/webhooks",
+        "o_que_confirma": "Tópicos orders_order e orders_delivery e seus status",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/apis/orders.openapi.yaml",
+        "o_que_confirma": "Spec de pedidos: envio e atualização da NF-e da entrega (chave, número, série, XML); CBS e IBS entre os tipos de imposto dos itens",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/apis/financial-analysis/overview",
+        "o_que_confirma": "Análise Financeira: comissões, tarifas, MDR, frete, subsídios e valor líquido por pedido para conciliação",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/apis/sandbox/overview",
+        "o_que_confirma": "Sandbox: canal Magalu em api-sandbox.magalu.com, seller fictício, liberação por módulos, dados limpos a cada 3 meses",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/mcp/",
+        "o_que_confirma": "MCP do Magalu em beta: ChatGPT e Claude na loja, pedidos, notas, estoque, repasse; confirmação antes de alterar; sem garantia de disponibilidade",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.magalu.com/docs/mcp/developers",
+        "o_que_confirma": "Endereço mcp.magalu.com/mcp, OAuth 2.1 com token do ID Magalu, ferramentas filtradas por escopo",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://upseller.com/pt/help-doc-article-2639",
+        "o_que_confirma": "Remoção do consentimento de um app em id.magalu.com/consents, Segurança, Consentimentos (guia de integradora)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://blog.bling.com.br/?p=20173",
+        "o_que_confirma": "Integração Bling e Magalu: Central de Extensões, login ID Magalu com conta PJ, estoque, preço, pedidos e NF-e",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tiny.com.br/integracoes/",
+        "o_que_confirma": "Tiny (ERP da Olist) integra com o Magalu",
+        "conferido_em": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "sistema": "Mercado Livre",
+    "grupo": "Marketplaces",
+    "tipo_api": "REST com JSON em api.mercadolibre.com",
+    "acesso": "OAuth 2.0",
+    "oauth2": "sim",
+    "webhooks": "sim",
+    "ambiente_de_teste": "não",
+    "limites": "Não há um número único publicado: o limite vale por aplicação (Client ID) e por endpoint, e o excesso devolve HTTP 429. Os recursos de mensagens pós-venda têm limite publicado de 500 requisições por minuto para leitura e 500 para escrita. Aumento de cota é pedido ao Mercado Livre com evidência de uso.",
+    "requisitos": "Conta de vendedor com os dados do titular incluídos e validados (no Brasil, o app só pode ser criado depois disso), um app criado no DevCenter (depois da análise do formulário) com redirect URI em HTTPS e URL de callback para notificações, e a autorização do administrador da conta.",
+    "acesso_detalhe": "OAuth 2.0 com Authorization Code (PKCE opcional) e escopos read, write e offline_access. O app é registrado no DevCenter; quem ainda não tem aplicação preenche um formulário e o Mercado Livre analisa o pedido antes de liberar a criação. O vendedor autoriza com o usuário administrador (operador ou colaborador recebe erro) e pode revogar o acesso quando quiser. Na tela de autorização, o Mercado Livre mostra ao vendedor se o app é certificado ou não no Developer Partner Program.",
+    "webhooks_detalhe": "Sim. O Mercado Livre envia um POST para a URL de callback do app nos tópicos assinados, por exemplo orders_v2, items, items_prices, stock-location, shipments, invoices, questions, messages, post_purchase e payments. O app confirma com HTTP 200 em até 500 milissegundos, e o Mercado Livre faz novas tentativas se não houver confirmação. A notificação traz o recurso alterado; os detalhes vêm de um GET em seguida.",
+    "ambiente_de_teste_detalhe": "Não há sandbox. O Mercado Livre oferece usuários de teste, criados pela API, para simular venda, compra e perguntas no ambiente de produção sem cobrança.",
+    "documentacao": "https://developers.mercadolivre.com.br/",
+    "pagina": "https://www.goodtomeet.com.br/integracao-mercado-livre",
+    "conferido_em": "2026-11-25",
+    "fontes": [
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/autenticacao-e-autorizacao",
+        "o_que_confirma": "OAuth 2.0, escopos, usuário administrador, revogação, refresh token de uso único, erro 429",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/crie-uma-aplicacao-no-mercado-livre",
+        "o_que_confirma": "Criação de app: formulário e análise pelo Mercado Livre (atualizado em 24/11/2026)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/en_us/register-your-application",
+        "o_que_confirma": "No Brasil, app só após inclusão e validação dos dados do titular; redirect URI HTTPS, PKCE, tópicos e callback",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/produto-receba-notificacoes",
+        "o_que_confirma": "Tópicos de notificação, POST na callback, HTTP 200 em 500 ms, novas tentativas, GET no recurso",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/rate-limit-erro-429",
+        "o_que_confirma": "Rate limit por Client ID e por endpoint, 429, pedido de aumento de cota",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/mensagens-post-venda",
+        "o_que_confirma": "Mensagens pós-venda, limite de 500 rpm, agentes de mensageria com IA desde 02/02/2026",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/importar-nota-fiscal",
+        "o_que_confirma": "Importar XML da NF-e no envio, invoice_pending, logísticas, DC-e, motivos de recusa",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/anexar-nota-fiscal",
+        "o_que_confirma": "Anexar NF-e ao pacote sem alterar o envio",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/api-fiscal-faturamento-de-venda",
+        "o_que_confirma": "Faturador do Mercado Livre: indispensável no Full, emissão via API",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/faturamento",
+        "o_que_confirma": "Dados de faturamento do comprador (billing info)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/gestao-de-estoque-multiorigem-user-products",
+        "o_que_confirma": "Estoque multi-origem por depósito via User Products",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/publicacao-de-produtos",
+        "o_que_confirma": "Publicação de anúncios e User Products",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/gerenciamento-perguntas-respostas",
+        "o_que_confirma": "Perguntas e respostas pela API",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/realizacao-de-testes",
+        "o_que_confirma": "Sem sandbox; usuários de teste em produção",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/server-mcp",
+        "o_que_confirma": "MCP Server oficial do Mercado Livre (documentação), OAuth 2.0",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/developer-partner-program",
+        "o_que_confirma": "Developer Partner Program e certificação de apps",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://centrodepartners.mercadolivre.com.br/",
+        "o_que_confirma": "Central de Parceiros do Mercado Livre",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.bling.com.br/hc/pt-br/articles/360035677314-Autentica%C3%A7%C3%A3o-com-o-Mercado-Livre",
+        "o_que_confirma": "Integração nativa Bling e Mercado Livre",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.bling.com.br/hc/pt-br/articles/360047013493-Faturador-do-Mercado-Livre",
+        "o_que_confirma": "Bling com o Faturador do Mercado Livre",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tiny.com.br/integracoes/",
+        "o_que_confirma": "Tiny (ERP da Olist) integra com Mercado Livre e Shopee",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.anymarket.com.br/",
+        "o_que_confirma": "Hub de marketplaces que inclui o Mercado Livre",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.magis5.com.br/",
+        "o_que_confirma": "Hub de marketplaces que inclui o Mercado Livre",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/autenticacao-e-autorizacao",
+        "o_que_confirma": "Troca do código por access token em api.mercadolibre.com/oauth/token; access token de 6 horas (expires_in 21600); refresh token de uso único, válido por 6 meses; usuário administrador",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://developers.mercadolivre.com.br/pt-br/crie-uma-aplicacao-no-mercado-livre",
+        "o_que_confirma": "Criação da aplicação no DevCenter; sem aplicação criada, formulário analisado pelo Mercado Livre antes de liberar o acesso",
+        "conferido_em": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "sistema": "Shopee",
+    "grupo": "Marketplaces",
+    "tipo_api": "HTTP com JSON",
+    "acesso": "Autorização da loja com token",
+    "oauth2": "não",
+    "webhooks": "sim",
+    "ambiente_de_teste": "sim",
+    "limites": "não encontrado",
+    "requisitos": "Perfil de desenvolvedor aprovado. Para o vendedor: CNPJ ativo, Razão Social, Inscrição Estadual e pelo menos 1 venda concluída no último mês. Para o ISV: CNPJ, produto ativo com integrações de e-commerce existentes, conta de teste e URL em HTTPS com TLS 1.2. Depois, um app na categoria certa, aprovado no Go Live, com lista de IPs ativada para receber dados do comprador sem máscara, e a autorização do vendedor com a conta da loja.",
+    "acesso_detalhe": "Primeiro a Shopee analisa e aprova o perfil de desenvolvedor. No Brasil há dois modelos: Registered Business Seller (a própria empresa, só para a própria loja, com app Seller In-house System) e Third-party Partner Platform (ISV), para quem presta serviço a vendedores, com app ERP System. Segundo a Shopee, quando o vendedor usa uma integradora, é a empresa terceira que pede o acesso como Third-party Partner. Depois vem o Go Live do app (domínio de redirecionamento e IPs declarados) e a autorização da loja por link, com troca do código por access_token e refresh_token.",
+    "webhooks_detalhe": "Sim, pelo Push Mechanism: a Shopee faz um POST na URL de callback verificada para os eventos assinados, como status do pedido, número de rastreio, documento de envio pronto, estoque reservado em promoção, item banido, autorização cancelada ou perto de expirar e mensagens de chat. O push só avisa que algo mudou; os dados vêm de uma chamada à API. Cada push traz um header de autorização que se valida com a Partner Key, e o callback responde 2xx.",
+    "ambiente_de_teste_detalhe": "Sim, Sandbox V2: conta, loja e app de teste com partner_id próprio, para criar produtos e pedidos de teste e simular a logística. Sandbox e produção são independentes, e a Shopee avisa que o sandbox não replica todo o comportamento de produção.",
+    "documentacao": "https://open.shopee.com/developer-guide/4",
+    "pagina": "https://www.goodtomeet.com.br/integracao-shopee",
+    "conferido_em": "2026-11-25",
+    "fontes": [
+      {
+        "url": "https://open.shopee.com/developer-guide/4",
+        "o_que_confirma": "Introdução à Shopee Open Platform, quem pode acessar, idiomas da documentação",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/12",
+        "o_que_confirma": "Cadastro de desenvolvedor, tipos de conta, critérios do Brasil, aprovação do perfil",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://seller.br.shopee.cn/edu/article/3445",
+        "o_que_confirma": "Shopee BR: critérios (CNPJ, IE, venda recente) e regra de que a integradora pede o acesso",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/738",
+        "o_que_confirma": "BRASIL | Crie a conta de desenvolvedor: modelos aceitos no Brasil",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/740",
+        "o_que_confirma": "BRASIL | Crie seu App: categorias Seller In-house System e ERP System",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/14",
+        "o_que_confirma": "App management: tipos de app e permissões (ERP System sem Chat API)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/741",
+        "o_que_confirma": "BRASIL | Go Live: domínio de redirecionamento, IP whitelist, dados sensíveis",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/20",
+        "o_que_confirma": "Autorização da loja, tokens, validade da autorização, cancelamento no Seller Center",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/16",
+        "o_que_confirma": "Chamadas à API: domínios, GET e POST, JSON, assinatura HMAC-SHA256",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/18",
+        "o_que_confirma": "Push Mechanism: tipos de push, POST na callback, push só sinaliza mudança",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/746",
+        "o_que_confirma": "BRASIL | Push Notifications: verificação da callback, header de autorização, resposta 2xx",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/382",
+        "o_que_confirma": "Como subir a NF-e pela OpenAPI: INVOICE_PENDING, upload_invoice_doc, recusas, dados do comprador",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/223",
+        "o_que_confirma": "Estoque e preço: um item por chamada, só seller_stock é alterável",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/744",
+        "o_que_confirma": "BRASIL | Sandbox V2: conta, loja e app de teste",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/developer-guide/735",
+        "o_que_confirma": "BRASIL | Perguntas frequentes: permissões por categoria, Chat API fechada a terceiros, Assistente IA",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://open.shopee.com/documents/v2/v2.product.update_stock?module=89&type=1",
+        "o_que_confirma": "API Reference v2.0: módulos Product, Order, Logistics, Payment, Returns, Discount, Voucher",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.bling.com.br/hc/pt-br/articles/360058301693-Autentica%C3%A7%C3%A3o-com-a-Shopee",
+        "o_que_confirma": "Integração nativa Bling e Shopee",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.bling.com.br/hc/pt-br/articles/4408770137111-Integra%C3%A7%C3%A3o-Log%C3%ADstica-Shopee",
+        "o_que_confirma": "Bling: integração logística Shopee",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.bling.com.br/hc/pt-br/articles/26594282856343-Pedidos-de-venda-Fulfillment-da-Shopee",
+        "o_que_confirma": "Bling: pedidos Fulfillment da Shopee",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tiny.com.br/integracoes/",
+        "o_que_confirma": "Tiny (ERP da Olist) integra com Mercado Livre e Shopee",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.anymarket.com.br/",
+        "o_que_confirma": "Hub de marketplaces que inclui a Shopee",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.magis5.com.br/",
+        "o_que_confirma": "Hub de marketplaces que inclui a Shopee",
+        "conferido_em": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "sistema": "Nuvemshop",
+    "grupo": "Lojas virtuais",
+    "tipo_api": "REST/JSON, Admin API com versões por data",
+    "acesso": "OAuth 2 (token do app)",
+    "oauth2": "sim",
+    "webhooks": "sim",
+    "ambiente_de_teste": "sim",
+    "limites": "Leaky bucket por loja e por app: até 40 requisições de uma vez, esvaziando 2 por segundo. Nos planos Next e Evolution o limite é multiplicado por 10. Acima disso a API responde 429, e os headers x-rate-limit-remaining e x-rate-limit-reset mostram quanto falta. Listas trazem até 200 itens por página.",
+    "requisitos": "Uma loja Nuvemshop ativa e em dia: com a loja suspensa por falta de pagamento, a API responde 402. Para um app de parceiro, uma conta no Portal de Parceiros; um app privado, distribuído \"Para os seus clientes\", é instalado na sua loja sem passar pela homologação da Loja de Aplicativos. Para o app sob medida, basta o painel da loja, em Aplicativos.",
+    "acesso_detalhe": "OAuth 2 com Authorization Code: o lojista instala o app, e o token de acesso vai no header Authorization: Bearer, junto com um User-Agent que identifica o app. O token não expira; deixa de valer quando o app é desinstalado ou quando um token novo é gerado. Os escopos são por área, de leitura ou escrita (produtos, pedidos, clientes, cupons e outros). No app sob medida, o lojista marca Ler ou Gerenciar por área e pode gerar um token novo ou desativar o app quando quiser.",
+    "webhooks_detalhe": "Sim, para apps de parceiro: pedido (criado, pago, embalado, enviado, cancelado, editado), produto, cliente, categoria, local de estoque, ordens de entrega e desinstalação ou suspensão do app. Cada envio vem assinado com HMAC no header x-linkedstore-hmac-sha256. O endpoint precisa responder em 3 segundos; sem resposta, a Nuvemshop tenta de novo, até 16 vezes em 48 horas. A ordem não é garantida e a mesma mensagem pode chegar mais de uma vez. O app sob medida não recebe webhooks.",
+    "ambiente_de_teste_detalhe": "Sim. No Portal de Parceiros dá para criar uma loja demo, só para testes e com algumas limitações, e instalar o app nela. A versão unstable da API serve para testar funções antes de chegarem a uma versão estável.",
+    "documentacao": "https://nuvemshop.dev/api/getting-started",
+    "pagina": "https://www.goodtomeet.com.br/integracao-nuvemshop",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://nuvemshop.dev/api/getting-started",
+        "o_que_confirma": "Admin API: REST/JSON, OAuth 2, header Authorization Bearer e User-Agent obrigatório, leaky bucket de 40 com 2 por segundo, x10 nos planos Next e Evolution, 429, até 200 itens por página, lista de recursos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://nuvemshop.dev/api/versioning",
+        "o_que_confirma": "Versões 2026-11 (estável e padrão), 2025-03 (estável anterior), v1 (legada) e unstable",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tiendanube.github.io/api-documentation/intro",
+        "o_que_confirma": "Cadastro como parceiro, URL com store_id, resposta 402 com loja ou app suspenso por falta de pagamento",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tiendanube.github.io/api-documentation/authentication",
+        "o_que_confirma": "Authorization Code, token que não expira e deixa de valer ao desinstalar ou gerar outro, lista de escopos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tiendanube.github.io/api-documentation/resources/webhook",
+        "o_que_confirma": "Eventos de webhook, assinatura x-linkedstore-hmac-sha256, timeout de 3 segundos, até 16 tentativas em 48 horas, sem garantia de ordem, mensagens duplicadas possíveis",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://nuvemshop.dev/custom-apps/getting-started",
+        "o_que_confirma": "Apps sob medida: criados no painel em Aplicativos, perfis Ler ou Gerenciar, token revelado uma vez, gerar novo token ou desativar, sem webhooks",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://nuvemshop.dev/apps/admin/faq.md",
+        "o_que_confirma": "Loja demo no Portal de Parceiros, app privado sem homologação, desinstalar em Meus aplicativos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://nuvemshop.dev/apps/erp-guide/orders/invoices",
+        "o_que_confirma": "Chave e link da NF-e gravados no pedido por metafields (namespace nfe)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://nuvemshop.dev/apps/erp-guide/inventory",
+        "o_que_confirma": "API de Locations: estoque por local e prioridade de atendimento (MultiCD)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://nuvemshop.dev/api/resources/2026-11/CHANGELOG.md",
+        "o_que_confirma": "Changelog da 2026-11 consultado: nenhum campo de IBS ou CBS encontrado",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://nuvemshop.dev/ai-agents/admin-mcp",
+        "o_que_confirma": "Admin MCP oficial: OAuth por loja, 37 ferramentas, conector no Claude e no ChatGPT, pedidos e clientes só leitura; Storefront MCP público",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://atendimento.nuvemshop.com.br/pt_BR/minhas-vendas/como-funciona-a-emissao-de-nota-fiscal-pelo-painel-da-nuvemshop",
+        "o_que_confirma": "Emissor do painel: só MEI e Simples Nacional, sem MultiCD, exterior ou nota de devolução",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.nuvemshop.com.br/loja-aplicativos-nuvem",
+        "o_que_confirma": "Loja de Aplicativos com mais de 700 apps",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.nuvemshop.com.br/loja-aplicativos-nuvem/bling",
+        "o_que_confirma": "App do Bling: importar pedidos, importar e exportar produtos, sincronizar estoque",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.nuvemshop.com.br/loja-aplicativos-nuvem/olist-erp",
+        "o_que_confirma": "App do Olist ERP: sincroniza anúncios, estoque e pedidos; o ERP emite a NF",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://atendimento.nuvemshop.com.br/pt_BR/canais-de-venda/como-integrar-a-minha-loja-com-o-mercado-livre",
+        "o_que_confirma": "Mercado Livre por apps (HubNoov, Lexos Hub, Plugg.to, Astroselling) ou pelo Tiny ERP e pelo Bling",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.nuvemshop.com.br/loja-aplicativos-nuvem/google-sheets-by-pluga",
+        "o_que_confirma": "Pluga: vendas criadas, pagas e canceladas registradas numa planilha do Google",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://contaazul.com/blog/integracao-conta-azul-e-commerce/",
+        "o_que_confirma": "Conta Azul Pro integra com mais de 10 plataformas de e-commerce, entre elas a Nuvemshop",
+        "conferido_em": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "sistema": "Shopify",
+    "grupo": "Lojas virtuais",
+    "tipo_api": "GraphQL",
+    "acesso": "OAuth (app personalizado)",
+    "oauth2": "sim",
+    "webhooks": "sim",
+    "ambiente_de_teste": "sim",
+    "limites": "Custo calculado por consulta, em pontos por segundo: 100 nos planos padrão, 200 no Advanced, 1.000 no Plus e 2.000 no Shopify for enterprise. Uma consulta não pode passar de 1.000 pontos, e listas de entrada aceitam até 250 itens. Leituras grandes vão por operações em massa (bulk), que não têm esses limites. A Shopify recomenda esperar um segundo antes de tentar de novo.",
+    "requisitos": "Uma loja Shopify ativa e alguém com permissão para criar ou instalar o app: o dono da loja ou uma pessoa com o papel App developer no Dev Dashboard. Apps personalizados do Dev Dashboard têm acesso a nome, endereço, e-mail e telefone do cliente sem exigência de plano; essa exigência vale só para os apps antigos criados no admin.",
+    "acesso_detalhe": "App personalizado criado no Dev Dashboard e instalado na sua loja por um link de instalação, com OAuth e só os escopos que a integração usa. Apps criados a partir de 1º de dezembro de 2026 recebem um token que expira em uma hora e é renovado por um refresh token. Desde 20 de novembro de 2026, um app instalado numa loja de outra organização precisa de uma lista de IPs liberados: o token só funciona em chamadas feitas pelos servidores da integração.",
+    "webhooks_detalhe": "Sim, por HTTPS, Google Pub/Sub ou Amazon EventBridge, com tópicos como orders/paid, refunds/create, inventory_levels/update e products/update. Cada envio vem assinado no header X-Shopify-Hmac-Sha256. A Shopify não garante a ordem nem a entrega: repete até 8 vezes em quatro horas e depois pode remover a assinatura. Por isso a integração também confere os dados pela API.",
+    "ambiente_de_teste_detalhe": "Sim. Lojas de desenvolvimento criadas no Dev Dashboard ou pela Shopify CLI, com dados de demonstração e pedidos de teste pelo gateway de teste. Elas não processam transações reais.",
+    "documentacao": "https://shopify.dev/docs/api/admin-graphql",
+    "pagina": "https://www.goodtomeet.com.br/integracao-shopify",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://shopify.dev/docs/api/admin-graphql",
+        "o_que_confirma": "GraphQL Admin API: referência, objetos (pedidos, produtos, estoque, clientes, envios, reembolsos)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/api/admin-rest",
+        "o_que_confirma": "REST Admin API legado desde 1º de outubro de 2024; apps públicos novos só com GraphQL desde 1º de abril de 2025",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/api/usage/versioning",
+        "o_que_confirma": "Versões trimestrais, cada versão estável com suporte mínimo de um ano; 2026-10 é a estável mais recente",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits",
+        "o_que_confirma": "Limites: 100, 200, 1.000 e 2.000 pontos por segundo por plano; máximo de 1.000 pontos por consulta; bulk sem esses limites",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/api/usage/limits",
+        "o_que_confirma": "Listas de entrada com até 250 itens; espera recomendada de um segundo",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/Order",
+        "o_que_confirma": "Objeto Order: transações, reembolsos, envios, devoluções, metacampos e localizedFields",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://changelog.shopify.com/posts/legacy-custom-apps-can-t-be-created-after-january-1-2026",
+        "o_que_confirma": "Desde 1º de janeiro de 2026 não dá para criar apps personalizados no admin; usar o Dev Dashboard",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://help.shopify.com/en/manual/apps/app-types/custom-apps",
+        "o_que_confirma": "Apps personalizados no Dev Dashboard, papel App developer, desinstalar a qualquer momento",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+        "o_que_confirma": "Distribuição personalizada: link de instalação para a loja; lista de IPs exigida a partir de 20 de novembro de 2026 para lojas de outra organização",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist",
+        "o_que_confirma": "Lista de IPs liberados: tokens só funcionam a partir dos endereços listados; datas de exigência",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+        "o_que_confirma": "OAuth com authorization code; apps criados a partir de 1º de dezembro de 2026 usam token offline que expira, com refresh token",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/offline-access-tokens",
+        "o_que_confirma": "Token offline que expira em uma hora (expires_in 3600) e é renovado pelo refresh token",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+        "o_que_confirma": "Dados protegidos do cliente: nível 2 sempre disponível para apps personalizados; varia por plano só nos apps criados no admin",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/webhooks",
+        "o_que_confirma": "Webhooks por HTTPS, Google Pub/Sub ou Amazon EventBridge; header X-Shopify-Hmac-Sha256; ordem e entrega não garantidas",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/webhooks/troubleshooting-webhooks",
+        "o_que_confirma": "Até 8 novas tentativas em quatro horas; assinatura removida se as falhas continuarem",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/api/admin-graphql/latest/enums/WebhookSubscriptionTopic",
+        "o_que_confirma": "Tópicos orders/paid, refunds/create, inventory_levels/update, products/update",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/markets/add-locally-required-order-data",
+        "o_que_confirma": "CPF/CNPJ coletado no checkout de lojas no Brasil, lido em localizedFields do pedido, chave TAX_CREDENTIAL_BR",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/dev-dashboard/development-stores",
+        "o_que_confirma": "Lojas de desenvolvimento com dados de demonstração e pedidos de teste, sem transações reais",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://help.shopify.com/pt-BR/manual/shopify-admin/productivity-tools/sidekick",
+        "o_que_confirma": "Sidekick: assistente de IA no admin, dados da loja, automações no Flow, alterações para revisão",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://shopify.dev/docs/api/ai-toolkit",
+        "o_que_confirma": "Shopify AI Toolkit: documentação, schemas e validação para ferramentas como Claude Code",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries",
+        "o_que_confirma": "Países com Shopify Payments: o Brasil não está na lista",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://help.shopify.com/pt-BR/manual/payments/third-party-providers",
+        "o_que_confirma": "Provedores de pagamento de terceiros; Central de Ajuda em português",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.mercadopago.com.br/developers/pt/docs/shopify/integration-configuration/pix",
+        "o_que_confirma": "App oficial Mercado Pago Pix para Shopify, instalado em Configurações, Pagamentos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://apps.shopify.com/app76902",
+        "o_que_confirma": "App do Bling (Bling ERP) na Shopify App Store: importa produtos e pedidos, exporta produtos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://apps.shopify.com/tiny-erp",
+        "o_que_confirma": "App Sistema ERP da Olist na Shopify App Store: estoque, pedidos, nota fiscal e expedição",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/6867944-configurando-a-integracao-da-shopify",
+        "o_que_confirma": "Omie.Hub e Shopify: app criado no Dev Dashboard, Client ID e Chave Secreta no Omie.Hub",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.omie.com.br/omie-hub/index.md",
+        "o_que_confirma": "Omie.Hub lista Shopify entre as lojas virtuais",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://melhorenvio.com.br/blog/sobre-nos/melhor-envio-shopify/",
+        "o_que_confirma": "Melhor Envio na Shopify pelos apps da Gadol (cálculo de frete e etiquetas), artigo de 27/03/2026",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://apps.shopify.com/notasy",
+        "o_que_confirma": "Notasy: app emissor de NF-e e NFS-e automáticas por venda na Shopify App Store",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://apps.shopify.com/marketplace-connect",
+        "o_que_confirma": "Marketplace Connect, app de marketplaces da Shopify: Amazon, Target Plus, eBay e Walmart; Mercado Livre e Shopee não aparecem",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://www.shopify.com/br/blog/integracao-marketplace",
+        "o_que_confirma": "Blog da Shopify Brasil: Marketplace Connect compatível com marketplaces como Amazon e eBay; outros apps na Shopify App Store",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://apps.shopify.com/tiny-erp",
+        "o_que_confirma": "App do Olist ERP na Shopify App Store: \"Works with\" inclui Mercado Livre e Shopee",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://apps.shopify.com/app76902",
+        "o_que_confirma": "App do Bling na Shopify App Store: importa produtos e pedidos, exporta produtos",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://blog.bling.com.br/bling-integracoes/",
+        "o_que_confirma": "Bling integra com Mercado Livre, Shopee e Shopify",
+        "conferido_em": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "sistema": "Tray",
+    "grupo": "Lojas virtuais",
+    "tipo_api": "REST/JSON no endereço da própria loja",
+    "acesso": "OAuth 2.0 (Consumer Key e Secret)",
+    "oauth2": "sim",
+    "webhooks": "sim",
+    "ambiente_de_teste": "não",
+    "limites": "A documentação fala em 180 requisições por minuto e 10 mil por dia por loja, ou 50 mil por dia em loja corporativa. A tabela de planos da Tray mostra outra cota diária de API Externa: 1.000 no Lançamento, 5.000 no Crescimento, 30.000 no Avançado e ilimitada no Ultra.",
+    "requisitos": "Um parceiro credenciado pela Tray (formulário Quero ser parceiro) e um aplicativo cadastrado, que recebe Consumer Key e Consumer Secret. Antes da produção, o app é homologado: as chamadas são feitas na loja de teste e as evidências vão por chamado. Um app pontual, para lojas específicas, também precisa da homologação e depois é liberado para a loja por chamado. A Tray analisa cada pedido e pode recusar.",
+    "acesso_detalhe": "OAuth 2.0 com código de autorização: o lojista autoriza o app dentro da loja, e a integração troca o código por um access_token e um refresh_token, cada um com data de expiração. Quando o access_token vence, ele é renovado pelo refresh_token.",
+    "webhooks_detalhe": "Sim, mas a ativação é por chamado: a Tray cadastra a URL de notificação do app e libera de início só o escopo de pedidos; produto, preço, estoque, variação, cliente e configuração da loja são pedidos à parte. A notificação traz só o escopo, o id e a ação (insert, update ou delete), e a integração busca os dados pela API. Se a URL falhar, a Tray reenvia com intervalos cada vez maiores. O webhook vale para o app inteiro, sem opção de ligar ou desligar por loja.",
+    "ambiente_de_teste_detalhe": "Não há ambiente de teste separado. A Tray usa uma loja de teste compartilhada entre todos os integradores, com acesso enviado junto com as chaves no processo de homologação.",
+    "documentacao": "https://developers.tray.com.br/",
+    "pagina": "https://www.goodtomeet.com.br/integracao-tray",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://developers.tray.com.br/",
+        "o_que_confirma": "Como integrar: credenciamento de parceiro, Consumer Key e Consumer Secret, análise dos pedidos de app, lista de APIs, loja de teste compartilhada",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.tray.com.br/#como-integrar",
+        "o_que_confirma": "Limites: 180 requisições por minuto, 10 mil por dia por loja, 50 mil por dia em loja corporativa",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.tray.com.br/#como-integrar",
+        "o_que_confirma": "OAuth 2.0 com código, access_token e refresh_token com data de expiração, API de atualizar chave",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.tray.com.br/#homologacao-do-aplicativo",
+        "o_que_confirma": "Homologação na loja de teste, evidências por chamado, liberação de app pontual para lojas específicas",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.tray.com.br/#apis-de-sistema-de-notificacao-webhook",
+        "o_que_confirma": "Webhook por chamado, escopo inicial de pedidos, escopos e ações, reenvio com intervalo crescente, sem controle por loja",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.tray.com.br/#api-de-nota-fiscal",
+        "o_que_confirma": "API de Nota Fiscal: cadastrar, consultar e atualizar dados da nota no pedido (número, série, valor, chave, link, XML, CFOP)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.tray.com.br/#novomcp-storefront",
+        "o_que_confirma": "Tray API Plugin (35 skills, 10 agentes) e MCP Storefront público por loja, ferramentas de leitura e carrinho; gestão pela API REST",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tray.com.br/planos-precos",
+        "o_que_confirma": "Planos Lançamento, Crescimento, Avançado e Ultra; cota diária de API Externa por plano; marketplaces simultâneos por plano",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tray.com.br/marketplace",
+        "o_que_confirma": "Integração direta com mais de 30 marketplaces, estoque ajustado entre os canais",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tray.com.br/quem-somos",
+        "o_que_confirma": "Tray parte da LWSA desde 2012, mais de 2.000 integrações, integração com Bling (ERP) no Grupo LWSA",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tray.com.br/lps/integracao-emissor-notas",
+        "o_que_confirma": "Emissor de Notas: só NF-e, Simples Nacional, Lucro Presumido e MEI, cancelamento no painel, XML ao contador, não substitui ERP",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tray.com.br/tray-pulse",
+        "o_que_confirma": "Tray Pulse: descrições e SEO, landing pages, ficha técnica Shopee, correções Amazon, assistente em beta com confirmação antes de alterar",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://blog.bling.com.br/tray-commerce/",
+        "o_que_confirma": "Bling integrado à Tray: pedidos, emissão de NF-e com DANFE ao cliente, atualização de estoque",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://tray.com.br/quem-somos",
+        "o_que_confirma": "Tray: plataforma de e-commerce brasileira, criada em 2003, parte da LWSA (antiga Locaweb Company) desde 2012, mais de 2.000 integrações, mais de 30 marketplaces com integração nativa",
+        "conferido_em": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "sistema": "VTEX",
+    "grupo": "Lojas virtuais",
+    "tipo_api": "REST/JSON, uma API por módulo",
+    "acesso": "Chave de API (appKey e appToken)",
+    "oauth2": "não",
+    "webhooks": "sim",
+    "ambiente_de_teste": "não",
+    "limites": "Varia por API. O Catalog aceita 45 mil requisições por minuto por conta e 15 mil por minuto por endpoint; a consulta de pedidos, 6 mil por minuto por conta. Pela API, só dá para ler pedidos criados nos últimos dois anos. Acima do limite, a VTEX pode suspender o acesso temporariamente e recomenda fila, cache e espera progressiva entre tentativas.",
+    "requisitos": "Uma conta VTEX e alguém com permissão para gerenciar chaves de API, que cria a chave da integração e associa só os perfis necessários. Para receber eventos de pedidos pelo Feed v3 ou pelo Hook, a chave precisa do perfil Feed v3 and Hook Admin. Chaves externas, de parceiros e apps, também podem ser adicionadas; nelas você controla os perfis na sua conta.",
+    "acesso_detalhe": "Chave de API (appKey e appToken), criada em Configurações da conta, Chaves de API, e enviada nos headers X-VTEX-API-AppKey e X-VTEX-API-AppToken. A chave só acessa os recursos dos perfis de acesso associados a ela, por exemplo só leitura de pedidos, ou catálogo e logística para um ERP. O token aparece uma vez, pode ser renovado periodicamente, e a chave pode ser inativada ou revogada a qualquer momento.",
+    "webhooks_detalhe": "Sim, para pedidos: o Feed v3 é uma fila que a integração consulta e confirma, com período de retenção configurável, e o Hook envia cada mudança para uma URL, que precisa responder com 200 em até 5 segundos. Os dois aceitam filtro por status ou por expressão JSONata, e cada chave de API tem um feed ou um hook. Mudanças de catálogo, preço e estoque chegam como eventos pelo app Broadcaster, no VTEX IO.",
+    "ambiente_de_teste_detalhe": "Não encontramos sandbox separado para as APIs de catálogo e pedidos. No VTEX IO há workspaces de desenvolvimento, que servem para apps e vitrine e não recebem tráfego de produção.",
+    "documentacao": "https://developers.vtex.com/docs/api-reference",
+    "pagina": "https://www.goodtomeet.com.br/integracao-vtex",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://developers.vtex.com/docs/api-reference",
+        "o_que_confirma": "API Reference: APIs REST por módulo (Catalog, Logistics, Pricing, Orders, Master Data, Payments e outras)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://github.com/vtex/openapi-schemas",
+        "o_que_confirma": "Especificações OpenAPI: servidor {conta}.vtexcommercestable.com.br; Catalog 45 mil por minuto por conta e 15 mil por endpoint; Get order 6 mil por minuto por conta e pedidos dos últimos dois anos; rotas de fatura, feed e hook; nenhum campo de IBS ou CBS na Orders API",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.vtex.com/docs/api-reference/orders-api",
+        "o_que_confirma": "Notificação de fatura: status faturado definitivo, fatura parcial, fatura de entrada gera reembolso, XML em embeddedInvoice",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.vtex.com/docs/guides/api-authentication-using-application-keys",
+        "o_que_confirma": "Headers X-VTEX-API-AppKey e X-VTEX-API-AppToken, permissões por perfis do License Manager",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://help.vtex.com/pt/docs/tracks/chaves-de-api-para-integracoes",
+        "o_que_confirma": "Chaves internas e externas, menor privilégio, token exibido uma vez, renovar, inativar, revogar",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.vtex.com/docs/guides/best-practices-for-avoiding-rate-limit-errors",
+        "o_que_confirma": "Suspensão temporária ao exceder limites; fila, cache e backoff exponencial; GraphQL na vitrine",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.vtex.com/docs/guides/orders-feed",
+        "o_que_confirma": "Feed v3 e Hook: retenção configurável, resposta em 5 segundos, filtros FromWorkflow e FromOrders (JSONata), perfil Feed v3 and Hook Admin, um feed ou hook por chave",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.vtex.com/docs/guides/vtex-broadcaster",
+        "o_que_confirma": "App Broadcaster: mudanças de catálogo, preço e estoque como eventos no VTEX IO",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.vtex.com/docs/guides/erp-integration-set-up-order-processing",
+        "o_que_confirma": "Integração de ERP: fatura, rastreio, cancelamento antes da fatura",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://help.vtex.com/pt/docs/tutorials/como-funciona-a-integracao-do-mercado-livre",
+        "o_que_confirma": "Mercado Livre: pedidos, produtos, preços e estoque; pedido aguarda a nota, geralmente vinda do ERP",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://help.vtex.com/pt/docs/tutorials/estrategias-de-marketplace-na-vtex",
+        "o_que_confirma": "Lista de marketplaces disponíveis na VTEX (Mercado Livre, Amazon, Magazine Luiza, Shopee, Americanas, Via Varejo e outros)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.vtex.com/docs/guides/integrating-with-non-vtex-marketplaces",
+        "o_que_confirma": "Conectores nativos mantidos pela VTEX (Amazon, Mercado Libre) e conectores de parceiros certificados",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.vtex.com/docs/guides/vtex-io-documentation-workspace",
+        "o_que_confirma": "Workspaces de desenvolvimento no VTEX IO, sem tráfego de produção",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.vtex.com/updates/release-notes/2026-04-09-vtex-developer-mcp-and-skills",
+        "o_que_confirma": "Lançamento do VTEX Developer MCP e das VTEX Skills em 9 de abril de 2026",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.vtex.com/docs/guides/vtex-developer-mcp",
+        "o_que_confirma": "VTEX Developer MCP: documentação e especificações da API para assistentes de código, sem dados da loja",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://vtex.com/pt-br/",
+        "o_que_confirma": "Posicionamento: suíte de comércio para CIOs e CEOs, mais de 3.500 clientes empresariais, oferta para PME, comércio em escala global",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://help.vtex.com/pt/docs/tracks/casas-bahia-marketplace",
+        "o_que_confirma": "Integração nativa da VTEX com a Casas Bahia Marketplace (lojas Casas Bahia, Ponto e Extra, do Grupo Casas Bahia); a lista de estratégias de marketplace da VTEX ainda usa o nome antigo Via Varejo",
+        "conferido_em": "2026-11-30"
+      },
+      {
+        "url": "https://www.infomoney.com.br/mercados/via-viia3-aprova-mudanca-de-nome-para-grupo-casas-bahia/",
+        "o_que_confirma": "Via (antiga Via Varejo) aprovou em 12/09/2023 a mudança de nome para Grupo Casas Bahia",
+        "conferido_em": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "sistema": "WooCommerce",
+    "grupo": "Lojas virtuais",
+    "tipo_api": "REST/JSON",
+    "acesso": "Consumer key e secret",
+    "oauth2": "não",
+    "webhooks": "sim",
+    "ambiente_de_teste": "não",
+    "limites": "A documentação da REST API não define limite de requisições: quem limita é o servidor que hospeda a loja. As listas vêm paginadas (10 itens por padrão, ajustável com per_page), e os endpoints em lote aceitam até 100 objetos por chamada. A Store API, a do checkout, tem limite opcional, desligado por padrão.",
+    "requisitos": "WooCommerce 3.5 ou superior, WordPress 4.4 ou superior e links permanentes diferentes do padrão (com o padrão, a API não funciona). HTTPS é o recomendado, e o servidor precisa aceitar o cabeçalho de autorização. Os pedidos ficam em tabelas próprias (HPOS) por padrão em instalações novas desde o WooCommerce 8.2, então a integração lê pela API, e não direto do banco de dados.",
+    "acesso_detalhe": "Consumer key e consumer secret, gerados em WooCommerce > Configurações > Avançado > REST API e vinculados a um usuário do WordPress. A chave segue as permissões desse usuário e pode ser de leitura, de escrita ou de leitura e escrita. Em HTTPS a autenticação é Basic Auth; em HTTP, OAuth 1.0a. A chave pode ser revogada na mesma tela e para de funcionar se o usuário for excluído.",
+    "webhooks_detalhe": "Sim, criados em WooCommerce > Configurações > Avançado > Webhooks ou pela API: pedidos, produtos, clientes e cupons (criado, atualizado, excluído), ou uma ação do WordPress. Cada entrega leva o header X-WC-Webhook-Signature, um HMAC-SHA256 em base64. O envio roda em segundo plano pelo wp-cron, e depois de mais de cinco falhas seguidas o WooCommerce desativa o webhook.",
+    "ambiente_de_teste_detalhe": "Não há sandbox da plataforma, porque a loja roda no seu servidor. Os testes acontecem numa cópia da loja (staging) ou num WordPress local. Plugins de pagamento como o do Mercado Pago têm ambiente de teste próprio.",
+    "documentacao": "https://developer.woocommerce.com/docs/apis/rest-api/",
+    "pagina": "https://www.goodtomeet.com.br/integracao-woocommerce",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://developer.woocommerce.com/docs/apis/rest-api/",
+        "o_que_confirma": "REST API wc/v3: requisitos (WooCommerce 3.5+, WordPress 4.4+, links permanentes), paginação de 10 itens e per_page",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.woocommerce.com/docs/apis/rest-api/authentication/",
+        "o_que_confirma": "Consumer key e secret por usuário do WordPress, leitura/escrita, Basic Auth em HTTPS, OAuth 1.0a em HTTP, revogação",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.woocommerce.com/docs/apis/rest-api/v3/",
+        "o_que_confirma": "Recursos da v3: pedidos, notas, reembolsos, envios com rastreio, produtos, clientes, cupons, impostos, entrega, pagamentos, relatórios",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.woocommerce.com/docs/apis/rest-api/v3/products/",
+        "o_que_confirma": "Endpoints em lote limitados a 100 objetos por padrão",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.woocommerce.com/docs/apis/rest-api/v3/webhooks/",
+        "o_que_confirma": "Webhooks: tópicos, header X-WC-Webhook-Signature (HMAC-SHA256 em base64), envio em segundo plano",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://woocommerce.com/document/webhooks/",
+        "o_que_confirma": "Criação de webhooks no painel e desativação automática após mais de cinco falhas seguidas",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.woocommerce.com/docs/apis/",
+        "o_que_confirma": "Visão geral: REST API, Store API sem autenticação para carrinho e checkout",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.woocommerce.com/docs/apis/store-api/rate-limiting/",
+        "o_que_confirma": "Limite da Store API opcional e desligado por padrão",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://wordpress.org/plugins/woocommerce-legacy-rest-api/",
+        "o_que_confirma": "Legacy REST API fora do núcleo desde a versão 9.0; incompatível com HPOS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.woocommerce.com/docs/features/high-performance-order-storage/",
+        "o_que_confirma": "HPOS padrão em instalações novas desde o WooCommerce 8.2",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developer.woocommerce.com/docs/features/mcp/",
+        "o_que_confirma": "MCP em prévia: habilidades de produtos e pedidos, MCP Adapter, senha de aplicativo, endpoint antigo removido na 11.3",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://wordpress.org/plugins/woocommerce/",
+        "o_que_confirma": "WooCommerce 11.3.1, mantido pela Automattic",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.wmtips.com/technologies/e-commerce/country/br/",
+        "o_que_confirma": "WooCommerce com cerca de 34,5% das lojas virtuais detectadas no Brasil (via notas markt_en_concurrentie.md de 25/11/2026; o site bloqueou a checagem automática)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://wordpress.org/plugins/woocommerce-extra-checkout-fields-for-brazil/",
+        "o_que_confirma": "Brazilian Market on WooCommerce: campos de PF/PJ, número e bairro; versão 4.0.2 de 17/02/2024",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://wordpress.org/plugins/woocommerce-mercadopago/",
+        "o_que_confirma": "Plugin oficial do Mercado Pago: Pix no Brasil, ambiente de teste, Mercado Envios desativado no momento",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://wordpress.org/plugins/melhor-envio-cotacao/",
+        "o_que_confirma": "Plugin do Melhor Envio: cotação de Correios e transportadoras, etiquetas e rastreio",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://wordpress.org/plugins/nota-fiscal-eletronica-woocommerce/",
+        "o_que_confirma": "Nota Fiscal Eletrônica Webmania: plugin emissor de NF-e para WooCommerce",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://blog.bling.com.br/woocommerce-para-loja-virtual/",
+        "o_que_confirma": "Integração Bling e WooCommerce: produtos, estoque, preços e pedidos; autenticação pela Central de Ajuda",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.omie.com.br/omie-hub/index.md",
+        "o_que_confirma": "Omie.Hub lista Woo Commerce entre as lojas virtuais",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://translate.wordpress.org/projects/wp-plugins/woocommerce/stable/pt-br/default/?filters%5Bterm%5D=Order+notes",
+        "o_que_confirma": "Tradução oficial do WooCommerce em português do Brasil: \"Order notes\" aparece como \"Observações do pedido\"",
+        "conferido_em": "2026-11-30"
+      }
+    ]
+  },
+  {
+    "sistema": "HubSpot",
+    "grupo": "CRM e marketing",
+    "tipo_api": "REST/JSON em api.hubapi.com, com versões por data",
+    "acesso": "OAuth 2.0 ou token de app privado",
+    "oauth2": "sim",
+    "webhooks": "sim",
+    "ambiente_de_teste": "sim",
+    "limites": "App privado ou service key: 100 requisições a cada 10 segundos por app e 250.000 por dia por conta nos planos Free e Starter; 190 a cada 10 segundos e 625.000 por dia no Professional; 190 e 1.000.000 no Enterprise. App publicado no Marketplace com OAuth: 110 a cada 10 segundos por conta instalada. Acima disso a API responde 429. A busca do CRM e as associações têm limites próprios.",
+    "requisitos": "Qualquer conta HubSpot, inclusive a gratuita: a API já funciona no plano Free, com os limites desse plano. Um app criado na área Development da sua conta, só com os escopos que a integração usa. App privado com token estático fica restrito à sua conta.",
+    "acesso_detalhe": "Três caminhos, todos com escopos: app com OAuth 2.0 (obrigatório para instalar em várias contas), app privado com token estático (uma conta só) ou service key, que serve só para chamadas REST, sem webhooks. Quem cria é um super admin ou um usuário com permissão de ferramentas de desenvolvedor. A service key pode ser trocada e o app pode ser desinstalado.",
+    "webhooks_detalhe": "Sim, para apps (service keys não recebem webhooks): criação, exclusão e mudança de propriedade de contatos, empresas, negócios e outros objetos, com até 1.000 assinaturas por app. O HubSpot envia por POST, assina com o header X-HubSpot-Signature e tenta de novo até 10 vezes, espalhadas por 24 horas, se o seu serviço demorar mais de 5 segundos ou responder com erro. A versão 2026-09 trouxe também um journal de eventos que o app lê por offset.",
+    "ambiente_de_teste_detalhe": "Sim. Contas de teste configuráveis simulam planos e combinações de produtos do HubSpot, criadas pela tela ou pela CLI, para apps na plataforma 2025.2 ou mais nova.",
+    "documentacao": "https://developers.hubspot.com/docs",
+    "pagina": "https://www.goodtomeet.com.br/integracao-hubspot",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://developers.hubspot.com/docs/developer-tooling/platform/versioning",
+        "o_que_confirma": "Versões por data desde 30/03/2026, lançamentos em março e setembro, rotas v1 a v4 como legado",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview",
+        "o_que_confirma": "OAuth para várias contas, token estático para uma conta, exemplo /crm/objects/2026-09/contacts",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys",
+        "o_que_confirma": "Service keys com escopos, troca da chave, sem webhooks, criadas por super admin ou permissão de desenvolvedor",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines",
+        "o_que_confirma": "Limites: 100/190 por 10 segundos, 250.000/625.000/1.000.000 por dia, 110 por 10 segundos para apps do Marketplace, 429, 1.000 assinaturas de webhook por app",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/apps/developer-platform/add-features/configure-webhooks",
+        "o_que_confirma": "Assinaturas de webhook em apps da plataforma de desenvolvedor",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/api-reference/latest/webhooks/guide",
+        "o_que_confirma": "Webhooks: X-HubSpot-Signature, até 10 novas tentativas em 24 horas, timeout de 5 segundos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/api-reference/latest/webhooks-journal/guide",
+        "o_que_confirma": "Journal de webhooks da versão 2026-09",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/_llms/apis/2026-09/crm.txt",
+        "o_que_confirma": "Objetos do CRM na API 2026-09: contatos, empresas, negócios, leads, produtos, itens de linha, listas de preços, cotações, pedidos, faturas, pagamentos, assinaturas, impostos, contratos, tickets",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/developer-tooling/local-development/configurable-test-accounts",
+        "o_que_confirma": "Contas de teste configuráveis, plataforma 2025.2 ou mais nova",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://br.developers.hubspot.com/docs",
+        "o_que_confirma": "Documentação para desenvolvedores em português do Brasil",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server",
+        "o_que_confirma": "Servidor MCP remoto mcp.hubspot.com com OAuth, leitura e gravação de registros do CRM",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.hubspot.com/ai-tools",
+        "o_que_confirma": "Conectores de IA para ChatGPT, Claude, Gemini e Microsoft Copilot",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://knowledge.hubspot.com/pt/payment-processing/send-e-invoices-through-hubspot",
+        "o_que_confirma": "Fatura eletrônica do HubSpot só pela rede Peppol, para Bélgica e Alemanha",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/hubspot-crm/integracao/omie/",
+        "o_que_confirma": "Modelos Pluga HubSpot e Omie: contas a receber, cliente, pedido, ordem de serviço; pedido faturado atualiza o HubSpot",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/hubspot-crm/integracao/bling/",
+        "o_que_confirma": "Modelos Pluga HubSpot e Bling: pedido, cadastro, contas a receber, nota emitida atualiza o negócio",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/hubspot-crm/integracao/conta-azul-financeiro/",
+        "o_que_confirma": "Modelos Pluga HubSpot e Conta Azul: cliente, venda, negócio atualizado a cada venda",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://br.hubspot.com/products/artificial-intelligence/breeze-ai-assistant",
+        "o_que_confirma": "Breeze Assistant incluído em todas as assinaturas, inclusive no CRM gratuito; Agent Hub, antigo Breeze Agents; funções avançadas de agentes podem exigir plano pago",
+        "conferido_em": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "sistema": "Pipedrive",
+    "grupo": "CRM e marketing",
+    "tipo_api": "REST/JSON em {empresa}.pipedrive.com, rotas /api/v1 e /api/v2",
+    "acesso": "OAuth 2.0 ou token de API",
+    "oauth2": "sim",
+    "webhooks": "sim",
+    "ambiente_de_teste": "sim",
+    "limites": "Cota diária de tokens por empresa: 30.000 vezes o multiplicador do plano (1 no Lite, 2 no Growth, 5 no Premium, 7 no Ultimate) vezes o número de usuários. Cada chamada gasta tokens: buscar um registro custa 2, uma lista 20, uma busca 40, e as rotas v2 custam menos. Também há um teto a cada 2 segundos: de 20 a 120 requisições com token de API e de 80 a 480 com OAuth, conforme o plano; a busca fica em 10. Acima disso, 429; esgotada a cota, a API só volta no dia seguinte.",
+    "requisitos": "Qualquer plano do Pipedrive (Lite, Growth, Premium ou Ultimate) inclui a API. O administrador libera ou bloqueia o uso da API por conjunto de permissões. Para criar o app com OAuth, uma conta de sandbox de desenvolvedor dá acesso ao Developer Hub.",
+    "acesso_detalhe": "Dois caminhos. O token de API pessoal pertence a um usuário e dá acesso a todos os dados dele; só existe um token ativo por vez, e trocar o token derruba as integrações que usavam o anterior.",
+    "webhooks_detalhe": "Sim, na versão 2, que é a padrão: criação, alteração e exclusão de negócios, leads, pessoas, organizações, produtos, atividades, notas, funis e mais, com autenticação básica opcional no endpoint. Até 40 webhooks por usuário. Se a entrega falha (erro ou mais de 10 segundos), o Pipedrive tenta de novo 3 vezes; sem nenhuma entrega bem-sucedida por três dias seguidos, o webhook é apagado. Os webhooks não contam no limite da API.",
+    "ambiente_de_teste_detalhe": "Sim. A conta de sandbox de desenvolvedor funciona como uma conta Pipedrive comum, com até 5 usuários, dados de exemplo em português e acesso ao Developer Hub. Sandbox sem app criado ou publicado dentro do prazo do Pipedrive é apagada.",
+    "documentacao": "https://developers.pipedrive.com/docs/api/v1",
+    "pagina": "https://www.goodtomeet.com.br/integracao-pipedrive",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://pipedrive.readme.io/docs/core-api-concepts-about-pipedrive-api",
+        "o_que_confirma": "API REST do Pipedrive, autenticação por token de API ou OAuth 2.0, webhooks",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pipedrive.readme.io/docs/pipedrive-api-v2",
+        "o_que_confirma": "Transição da v1 para a v2, APIs já na v2, prazo de pelo menos um ano para migrar",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pipedrive.readme.io/docs/core-api-concepts-authentication",
+        "o_que_confirma": "Token de API ligado a um usuário, acesso a todos os dados dele, um token ativo, troca derruba integrações",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pipedrive.readme.io/docs/core-api-concepts-rate-limiting",
+        "o_que_confirma": "Orçamento diário de tokens (30.000 vezes plano vezes usuários), custo por chamada, teto por 2 segundos, 429",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pipedrive.readme.io/docs/guide-for-webhooks-v2",
+        "o_que_confirma": "Webhooks v2: objetos, 40 por usuário, autenticação básica, 3 novas tentativas, remoção após três dias sem entrega, fora do limite da API",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+        "o_que_confirma": "App privado no Developer Hub com OAuth e escopos, instalação por link",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pipedrive.readme.io/docs/app-uninstallation",
+        "o_que_confirma": "Desinstalação do app pelo usuário",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pipedrive.readme.io/docs/enabling-api-for-company-users",
+        "o_que_confirma": "Administrador libera a API por conjunto de permissões",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pipedrive.readme.io/docs/developer-sandbox-account",
+        "o_que_confirma": "Sandbox de desenvolvedor com 5 usuários, dados de exemplo em português, remoção de contas inativas",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.pipedrive.com/docs/api/v1",
+        "o_que_confirma": "Referência da API (v1 e v2)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.pipedrive.com/pt/features/api",
+        "o_que_confirma": "API incluída em todos os planos, token ou OAuth 2.0, webhooks, apps públicos e privados",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.pipedrive.com/pt/products/sales/integrations",
+        "o_que_confirma": "Marketplace com mais de 500 integrações",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.pipedrive.com/pt/features/marketplace",
+        "o_que_confirma": "Zapier e Make no Marketplace do Pipedrive",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://support.pipedrive.com/pt/article/pipedrive-marketplace-popular-categories",
+        "o_que_confirma": "Central de ajuda do Pipedrive em português",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants",
+        "o_que_confirma": "Servidor MCP nativo (30/06/2026), todos os planos, ChatGPT e Claude, OAuth, permissões do usuário",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/pipedrive/integracao/bling/",
+        "o_que_confirma": "Modelos Pluga Pipedrive e Bling: pedido, cadastro, contas a receber, nota emitida atualiza o negócio",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/pipedrive/integracao/omie/",
+        "o_que_confirma": "Modelos Pluga Pipedrive e Omie: pedido, ordem de serviço, contrato, pedido faturado atualiza o negócio",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/pipedrive/integracao/conta-azul-financeiro/",
+        "o_que_confirma": "Modelos Pluga Pipedrive e Conta Azul: cliente, contas a receber, conta a receber atualiza o negócio",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines",
+        "o_que_confirma": "HubSpot: limites da API a partir do plano Free (resposta sobre CRMs com API aberta)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/crm-v2-introduction",
+        "o_que_confirma": "RD Station CRM: API para os planos Basic, Pro e Advanced (resposta sobre CRMs com API aberta)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.pipedrive.com/pt",
+        "o_que_confirma": "Pipedrive: CRM de vendas com funil visual; negócios, conversas e tarefas na mesma ferramenta",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://www.pipedrive.com/pt/features/api",
+        "o_que_confirma": "Todos os planos com acesso à API RESTful; token ou OAuth 2.0; referência em developers.pipedrive.com e documentação em pipedrive.readme.io",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://developers.pipedrive.com/docs/api/v1",
+        "o_que_confirma": "Referência da API em inglês: v1 e v2, Deals, Persons, Organizations, Products, Activities",
+        "conferido_em": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "sistema": "Ploomes",
+    "grupo": "CRM e marketing",
+    "tipo_api": "REST/JSON com OData",
+    "acesso": "User-Key (usuário de integração)",
+    "oauth2": "não",
+    "webhooks": "sim",
+    "ambiente_de_teste": "não",
+    "limites": "Até 120 requisições por minuto, somando todos os usuários de integração da conta; acima disso a API responde 429. Um GET traz no máximo 300 itens em clientes, negócios, tarefas, vendas e propostas, e o Ploomes recomenda páginas de até 100. O payload máximo é de 10 MB.",
+    "requisitos": "Uma conta Ploomes e um administrador para criar o usuário de integração, que não tem custo adicional. Segundo o Ploomes, a API vale em todos os planos; as integrações nativas com ERPs ficam no plano Avançado.",
+    "acesso_detalhe": "Chave User-Key no header de cada chamada. A chave pertence a um usuário de integração, criado em Administração, Usuários de integração, e só administradores criam ou apagam essas chaves. O usuário de integração não faz login no sistema, não aparece na lista de usuários comuns, e o perfil de acesso dele define o que a integração pode ler ou alterar.",
+    "webhooks_detalhe": "Sim. Criados pela própria API, por entidade e ação (as ações disponíveis vêm de /Webhooks@Actions), com URL de callback e chave de validação. Depois do primeiro erro, o Ploomes tenta de novo até 10 vezes, com intervalo crescente, e recomenda receber numa fila e responder 200.",
+    "ambiente_de_teste_detalhe": "Não encontramos sandbox separado. A documentação tem um playground que testa as chamadas com a sua User-Key, direto na sua conta.",
+    "documentacao": "https://developers.ploomes.com",
+    "pagina": "https://www.goodtomeet.com.br/integracao-ploomes",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://developers.ploomes.com",
+        "o_que_confirma": "Documentação pública da API: User-Key, OData, limites, referência dos endpoints, playground, português, inglês e espanhol",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.ploomes.com/json/openapi.json",
+        "o_que_confirma": "Especificação OpenAPI 3.0.1: base public-api2.ploomes.com, 120 requisições por minuto por conta, 300 itens por GET, payload de 10 MB, endpoints de clientes, negócios, propostas, vendas, produtos, campos, webhooks (10 novas tentativas, fila, resposta 200), sem rotas fiscais",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://suporte.ploomes.com/pt-BR/articles/5452438-como-obter-acesso-a-api-do-ploomes",
+        "o_que_confirma": "Usuário de integração: sem custo adicional, não acessa o sistema, perfil define o acesso, User-Key",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.ploomes.com/precos",
+        "o_que_confirma": "API em todos os planos; integração nativa com Omie, Sankhya, FoccoERP e Dataplace no Avançado; mais de 20 integrações nativas no Básico; Assistente de IA; Integrador e agentes de IA no Estúdio IA",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.ploomes.com/produto/integracao-erp",
+        "o_que_confirma": "Integração com ERPs: clientes, produtos e estoque, cálculo de preço, orçamentos e pedidos; diferença entre CRM e ERP",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.ploomes.com/produto/estudio-ia",
+        "o_que_confirma": "Estúdio IA: construtor de telas, Integrador Flow com IA e APIs externas",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://glama.ai/mcp/servers/victorbenazzi/ploomes-mcp-server",
+        "o_que_confirma": "Servidor MCP comunitário e não oficial para a API do Ploomes",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/asaas/integracao/ploomes/",
+        "o_que_confirma": "Pluga: Ploomes e Asaas (proposta ou card ganho gera cobrança, cobrança atualiza cliente)",
+        "conferido_em": "2026-11-25"
+      }
+    ]
+  },
+  {
+    "sistema": "RD Station",
+    "grupo": "CRM e marketing",
+    "tipo_api": "REST/JSON em api.rd.services",
+    "acesso": "OAuth 2.0",
+    "oauth2": "sim",
+    "webhooks": "sim",
+    "ambiente_de_teste": "não",
+    "limites": "RD Station Marketing: 120 requisições por minuto por conta nos planos Light, Basic e Pro, e 500 no Advanced; um mesmo contato aceita 24 atualizações em 24 horas. RD Station CRM: 120 requisições por minuto (Basic, Pro e Advanced). Acima disso a API responde 429, e o CRM v2 informa no header Retry-After quanto esperar. As listagens do CRM param nos 10 mil primeiros registros de cada filtro.",
+    "requisitos": "RD Station Marketing: a API de integrações está em todos os planos (Light, Basic, Pro e Advanced); a consulta de estatísticas de e-mail pela API consta só para Pro e Advanced. RD Station CRM: plano Basic, Pro ou Advanced. Um aplicativo cadastrado no App Publisher, de uso privado ou publicado na App Store.",
+    "acesso_detalhe": "OAuth 2.0 com código de autorização. O aplicativo é cadastrado no App Publisher da RD Station App Store, recebe client_id e client_secret, e você autoriza a conexão com a sua conta. Cada produto tem credenciais próprias. No CRM v2, o access_token vale 2 horas e é renovado pelo refresh_token. O acesso por OAuth pode ser revogado, e os tokens deixam de valer.",
+    "webhooks_detalhe": "Sim. No Marketing: webhooks de conversão e de marcação de oportunidade, criados pela tela ou pela API; importações e edições manuais do contato não disparam. No CRM v2: criação, alteração e exclusão de negociações, contatos, empresas, produtos, tarefas, leads e mais, com um cabeçalho de autenticação que você define. Se a entrega falha (resposta diferente de 2xx ou mais de 5 segundos), a RD tenta de novo: 3 vezes no serviço geral e 5 vezes no CRM v2.",
+    "ambiente_de_teste_detalhe": "Não encontramos sandbox. Os testes acontecem numa conta RD Station, com um aplicativo de uso privado cadastrado no App Publisher.",
+    "documentacao": "https://developers.rdstation.com",
+    "pagina": "https://www.goodtomeet.com.br/integracao-rd-station",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://developers.rdstation.com/reference/introducao-rdsm",
+        "o_que_confirma": "API 2.0 do RD Station Marketing: REST em api.rd.services, OAuth2 e API Key só para conversões",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/autentica%C3%A7%C3%A3o",
+        "o_que_confirma": "OAuth2 do Marketing: app na RD Station App Store, client_id e client_secret, code, access e refresh token, credenciais por produto",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/limite-de-requisicoes-da-api",
+        "o_que_confirma": "Limites do Marketing: 120 por minuto (Light, Basic, Pro), 500 (Advanced), 24 atualizações por contato em 24 horas, estatísticas de e-mail para Pro e Advanced",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/crm-v2-introduction",
+        "o_que_confirma": "API v2 do RD Station CRM: /crm/v2/, planos Basic, Pro e Advanced, 120 por minuto, 429 com Retry-After, 10 mil registros por listagem",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/crm-v2-authentication",
+        "o_que_confirma": "CRM v2: OAuth2, access_token de 2 horas, refresh_token renovado a cada uso",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/crm-v2-authentication-step-1",
+        "o_que_confirma": "Cadastro do app no App Publisher, idiomas português, inglês e espanhol",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/crm-v1-introducao-e-requisitos",
+        "o_que_confirma": "CRM v1: token do usuário, 120 requisições por minuto, ações por entidade",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/crm-v1-token",
+        "o_que_confirma": "Token v1 único e imutável por usuário, com a visibilidade do usuário",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/como-revogar-acesso-de-token",
+        "o_que_confirma": "Revogação do acesso OAuth: access_token e refresh_token deixam de valer",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/webhooks",
+        "o_que_confirma": "Webhook Service: conversão, oportunidade e negociação; importações e edições manuais não disparam",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/retries-logic",
+        "o_que_confirma": "Webhooks: 3 novas tentativas, timeout de 5 segundos",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/crm-v2-webhooks",
+        "o_que_confirma": "Webhooks do CRM v2: cabeçalho de autenticação configurável, 5 novas tentativas",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/reference/evento-marcacao-oportunidade-ganha",
+        "o_que_confirma": "Evento de oportunidade ganha no Marketing, com valor",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.rdstation.com/llms.txt",
+        "o_que_confirma": "Índice completo da documentação: entidades e eventos de webhook do CRM v2 (negociações, produtos, propostas, tarefas, leads); nenhuma rota fiscal, nem IBS e CBS; nenhuma página de sandbox",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.rdstation.com/precos/",
+        "o_que_confirma": "Tabela de planos do RD Marketing: \"Integrações\" (API) incluída em Light, Basic, Pro e Advanced",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.rdstation.com/inteligencia-artificial/mcp/",
+        "o_que_confirma": "MCP da RD Station: Marketing, Vendas e Atendimento, OAuth 2.0, confirmação antes de ações, planos, copiloto e criador de agentes",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.rdstation.com/novos-nomes-produtos",
+        "o_que_confirma": "Novos nomes: RD Marketing, RD Vendas, RD Atendimento; login, plano e contrato iguais",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.rdstation.com/crm/integracoes",
+        "o_que_confirma": "Integrações do RD Station CRM: nativas (inclusive RD Station Marketing) e via Pluga (Omie, Conta Azul)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.rdstation.com/integracoes/omie/",
+        "o_que_confirma": "App do Omie para o RD Marketing: oportunidades para o CRM do Omie, valor da venda de volta",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.omie.com.br/blog/como-integrar-crm-e-erp-conecte-o-rd-station-ao-omie/",
+        "o_que_confirma": "Integração RD Station Marketing e Omie vendida na Omie.Store",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://appstore.rdstation.com/pt-BR/apps/conta-azul-financeiro-by-pluga",
+        "o_que_confirma": "Conta Azul by Pluga: venda ganha no RD Station CRM gera cobrança no Conta Azul",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://appstore.rdstation.com/pt-BR/apps/bling",
+        "o_que_confirma": "Bling by Pluga na RD Station App Store: pedido no Bling cria ou atualiza o lead",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/rd-station-crm/integracao/omie/",
+        "o_que_confirma": "Modelos Pluga RD Station CRM e Omie: cliente, contas a receber, pedido, ordem de serviço, contrato",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/rd-station-crm/integracao/bling/",
+        "o_que_confirma": "Modelos Pluga RD Station CRM e Bling: cadastro, pedido, contas a receber, emissão de nota",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/rd-station-crm/integracao/conta-azul-financeiro/",
+        "o_que_confirma": "Modelos Pluga RD Station CRM e Conta Azul: cliente, venda, contas a receber, contrato",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines",
+        "o_que_confirma": "HubSpot tem API pública (resposta da pergunta sobre alternativas)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.pipedrive.com/pt/features/api",
+        "o_que_confirma": "Pipedrive tem API pública em todos os planos (resposta da pergunta sobre alternativas)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.rdstation.com/crm/integracoes",
+        "o_que_confirma": "Integrações nativas do RD Station CRM, integrações via Pluga e API do RD Station CRM e Marketing pelo portal RD Station Developers",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://olhardigital.com.br/2021/03/10/pro/totvs-compra-rd-station/",
+        "o_que_confirma": "TOTVS anuncia em 9 de março de 2021, por fato relevante, a compra de 92% da RD Station",
+        "conferido_em": "2026-11-28"
+      },
+      {
+        "url": "https://www.suno.com.br/noticias/?p=551936",
+        "o_que_confirma": "TOTVS passa a deter 100% da RD Station (notícia de 8 de maio de 2024)",
+        "conferido_em": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "sistema": "Asaas",
+    "grupo": "Financeiro e contabilidade",
+    "tipo_api": "REST/JSON, API v3",
+    "acesso": "Chave de API com permissões",
+    "oauth2": "não",
+    "webhooks": "sim",
+    "ambiente_de_teste": "sim",
+    "limites": "Até 25.000 requisições por conta a cada 12 horas e até 50 requisições GET simultâneas. Alguns endpoints têm limite próprio, informado nos headers RateLimit-Limit, RateLimit-Remaining e RateLimit-Reset. Acima disso a API responde 429, e a mensagem diz qual limite foi atingido.",
+    "requisitos": "Uma conta Asaas e um usuário administrador para criar a chave. Não há plano específico para a API. Chaves sem uso são desabilitadas depois de 3 meses e expiram de vez depois de 6, com avisos por e-mail e webhook antes disso.",
+    "acesso_detalhe": "Chave de API no header access_token de cada chamada, mais um User-Agent que identifica a aplicação. Só administradores criam a chave, pela interface web, em Integrações. Cada chave recebe permissões por recurso (por exemplo PAYMENT ou TRANSFER), com leitura ou leitura e escrita; sem permissões definidas, ela nasce com acesso total. A chave pode ter data de expiração, ser desabilitada ou excluída e aceitar só IPs de uma whitelist.",
+    "webhooks_detalhe": "Sim. Até 10 webhooks por conta, cada um com os eventos escolhidos: cobranças (criada, confirmada, recebida, vencida, estornada), assinaturas, notas fiscais, transferências, Pix Automático, chaves de API e outros. O Asaas envia por POST, no modelo at least once, então o mesmo evento pode chegar mais de uma vez; o id do evento evita processar duas vezes. Um token próprio vem no header asaas-access-token. Depois de 15 falhas seguidas a fila pode ser pausada, e os eventos ficam guardados por 14 dias.",
+    "ambiente_de_teste_detalhe": "Sim. Uma conta Sandbox separada, com chave própria, onde dá para simular pagamentos, usar cartões fictícios e receber webhooks sem movimentar dinheiro. O Asaas avisa que nem tudo se comporta igual à produção.",
+    "documentacao": "https://docs.asaas.com",
+    "pagina": "https://www.goodtomeet.com.br/integracao-asaas",
+    "conferido_em": "",
+    "fontes": [
+      {
+        "url": "https://docs.asaas.com/docs/visao-geral",
+        "o_que_confirma": "Introdução: o que a API automatiza (Pix, boleto, cartão, TED, assinaturas, split, subcontas, notas, webhooks)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/autenticação-1",
+        "o_que_confirma": "Autenticação: header access_token, User-Agent, URLs de produção e Sandbox da v3, TLS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/chaves-de-api",
+        "o_que_confirma": "Chaves de API: só administradores, criadas pela web, até 10 chaves, expiração, desabilitar, excluir, ciclo de inatividade de 3 e 6 meses, whitelist de IPs",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/gerenciamento-de-permissões-de-chaves-de-api",
+        "o_que_confirma": "Permissões por recurso (READ e READ_WRITE); sem permissões a chave nasce com acesso total",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/mecanismos-de-seguranca",
+        "o_que_confirma": "Whitelist de IPs e autorização de saques por webhook",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/reference/api-limits",
+        "o_que_confirma": "Limites: 25.000 requisições por 12 horas, 50 GET simultâneos, rate limit por endpoint, 429",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/sobre-os-webhooks",
+        "o_que_confirma": "Webhooks: até 10 por conta, at least once, header asaas-access-token, 15 falhas, 14 dias de retenção",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/webhook-para-cobrancas",
+        "o_que_confirma": "Eventos de cobrança (PAYMENT_CREATED, PAYMENT_RECEIVED, PAYMENT_OVERDUE, PAYMENT_REFUNDED e outros)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/reference/recuperar-extrato",
+        "o_que_confirma": "Extrato (financialTransactions) para conciliação; recebimento e tarifa em lançamentos separados",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/como-o-asaas-trata-receitas-na-conta",
+        "o_que_confirma": "Toda receita entra como cobrança: Pix e TED recebidos criam cobranças automaticamente",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/notas-fiscais",
+        "o_que_confirma": "NFS-e pela API: configuração fiscal, agendamento, origem (cobrança, parcelamento, avulsa), webhooks",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/reference/recuperar-uma-nota-fiscal",
+        "o_que_confirma": "Objeto da nota fiscal com pdfUrl e xmlUrl",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/reference/cancelar-uma-nota-fiscal",
+        "o_que_confirma": "Cancelamento da NFS-e conforme o município, eventos de cancelamento",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/adequando-sua-integração-à-reforma-tributária",
+        "o_que_confirma": "Reforma tributária: campos de IBS e CBS no objeto taxes da NFS-e e códigos consultados pela API",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/sandbox",
+        "o_que_confirma": "Sandbox: conta e chave separadas, simulação de pagamentos, diferenças em relação à produção, notificações por e-mail e SMS",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/mcp-1",
+        "o_que_confirma": "MCP Server em docs.asaas.com/mcp e llms.txt; execução de requisições com ferramenta autenticada",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://blog.asaas.com/release/asaas-publica-seu-mcp/",
+        "o_que_confirma": "Asaas publica mais de 120 APIs públicas no protocolo MCP",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://blog.asaas.com/release/ian/",
+        "o_que_confirma": "IAN, assistente de IA do Asaas: saldo, cobranças, resumos financeiros",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.asaas.com/desenvolvedores",
+        "o_que_confirma": "Uso da API sem custo extra; paga-se só pelos serviços usados",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/pluginsmódulos",
+        "o_que_confirma": "Integrações prontas: Shopify, WooCommerce, Nuvemshop, Magento, Pluga, Make, n8n; quando usar a API",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/introdução",
+        "o_que_confirma": "Pluga: quando usar a Pluga e quando a API direta (regras próprias, volume, filas, logs)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://docs.asaas.com/docs/flappstore",
+        "o_que_confirma": "Flapp Store: loja de aplicativos do Asaas com permissões por app",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.asaas.com/hub-integracoes",
+        "o_que_confirma": "Hub de integrações do Asaas: Bling e Conta Azul via Pluga",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/asaas/integracao/omie/",
+        "o_que_confirma": "Pluga: Asaas e Omie (cobrança recebida cria conta a receber, pedido faturado gera cobrança)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://pluga.co/ferramentas/asaas/integracao/bling/",
+        "o_que_confirma": "Pluga: Asaas e Bling (contas a receber, cobranças, notas)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://app.getbeamer.com/pluga/pt/de-baixa-em-contas-a-receber",
+        "o_que_confirma": "Pluga anuncia baixa de contas a receber no Bling, Omie e Conta Azul (28/09/2026)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.asaas.com/desenvolvedores",
+        "o_que_confirma": "Uso das APIs do Asaas totalmente gratuito; paga-se só pelos serviços usados (resposta sobre quanto custa a integração)",
+        "conferido_em": "2026-11-28"
+      }
+    ]
+  },
+  {
+    "sistema": "Domínio",
+    "grupo": "Financeiro e contabilidade",
+    "tipo_api": "REST",
+    "acesso": "Chave do escritório (Onvio)",
+    "oauth2": "sim",
+    "webhooks": "não encontrado",
+    "ambiente_de_teste": "sim",
+    "limites": "O sistema parceiro pede um token de acesso por dia e usa o mesmo token para todos os clientes; a documentação avisa que consumo excessivo de requisições (acima de 40) leva a bloqueio e, se repetido, à desativação da integração. As notas enviadas ficam disponíveis para importação por um prazo limitado, contado a partir da configuração da integração. Limite de lotes ou de arquivos por envio: não encontrado.",
+    "requisitos": "Para a Onvio API: o sistema cadastrado como parceiro da Thomson Reuters (opção Quero ser parceiro no site do Domínio ou pedido à equipe da API), a empresa habilitada no Onvio e a chave gerada pelo escritório. Para a rota por arquivo: só o escritório usando o Domínio e as regras de importação combinadas com ele (contas, históricos e acumuladores).",
+    "acesso_detalhe": "OAuth 2.0 client credentials com client ID e client secret exclusivos de cada sistema parceiro, emitidos pela Thomson Reuters. O escritório contábil gera no Onvio Gestão (menu API, Chave) uma chave por empresa, que o sistema parceiro troca por uma integrationKey. Na rota por arquivo, ninguém de fora acessa o Domínio: o escritório importa o arquivo.",
+    "webhooks_detalhe": "Não encontrado. O sistema parceiro consulta cada lote enviado para saber se o XML foi armazenado. No Domínio, o escritório pode ligar avisos de notas e baixas pendentes de importação.",
+    "ambiente_de_teste_detalhe": "Sim. O sistema parceiro pede à equipe da API uma chave de homologação e informa um CNPJ de exemplo para testar o envio de notas.",
+    "documentacao": "https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=8476",
+    "pagina": "https://www.goodtomeet.com.br/integracao-dominio",
+    "conferido_em": "2026-11-25",
+    "fontes": [
+      {
+        "url": "https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=8476",
+        "o_que_confirma": "Documentação Integração API para ERPs: chaves exclusivas do ERP, OAuth client credentials, integrationKey, envio e consulta de lotes em api.onvio.com.br, token uma vez por dia, bloqueio acima de 40 requisições, chave de homologação (lida no Wayback, cópia de 10/07/2026)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://web.archive.org/web/20260710172907/https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=8476",
+        "o_que_confirma": "Cópia arquivada da documentação da API para ERPs",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6901",
+        "o_que_confirma": "Como importar documentos via API: NF-e, NFC-e, NFS-e, CF-e, CT-e, CT-e OS e baixas; buscadores homologados; chave no Onvio Gestão; Importação API; configurações de XML; prazo de disponibilidade; avisos de pendências (Wayback, 05/11/2026)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=13252",
+        "o_que_confirma": "Novas parcerias de integração via API: buscadores de documentos fiscais, SIEG, API de rubricas para sistemas de ponto (Wayback, 10/08/2026)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.dominiosistemas.com.br/solucoes/integracao-com-erp",
+        "o_que_confirma": "Integração com ERP: importação de XML e TXT por API, API de Rubricas, lista de ERPs integrados, Quero ser parceiro",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.dominiosistemas.com.br/visao-geral",
+        "o_que_confirma": "Soluções Domínio da Thomson Reuters: sistemas contábeis para mais de 30 mil escritórios",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://developerportal.thomsonreuters.com/onvio-br-accounting-api/documents/authenticating-with-oauth-20",
+        "o_que_confirma": "Onvio BR Accounting API: OAuth 2.0 para parceiros, credenciais pedidas por e-mail à equipe da API; documentação em inglês",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=672",
+        "o_que_confirma": "Leiaute Domínio Sistemas com Separador (pipe), registros e modelos de lançamentos contábeis, notas fiscais e inventário (Wayback, 13/06/2026)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=7584",
+        "o_que_confirma": "Importar lançamentos contábeis em TXT pelo Importador, conjunto Lançamentos Contábeis em Lote (trecho indexado pelo Google)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ftpdownload.dominiosistemas.com.br/Conjuntos%20de%20dados/",
+        "o_que_confirma": "Conjuntos de dados do importador: cadastros, extrato bancário, lançamentos contábeis e NFS-e",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=2095",
+        "o_que_confirma": "Formas de importar notas: NF-e Portal, NF-e Arquivo XML em lote, Busca NF-e, NFC-e XML (Wayback, 05/11/2026)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=9176",
+        "o_que_confirma": "Importação de NFS-e: padrão nacional, ABRASF e outros formatos (trecho indexado pelo Google)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=12957",
+        "o_que_confirma": "IBS e CBS importados do XML: período a partir de outubro de 2025, acumulador configurado, tags vIBS e vCBS; SPED e EFD sem campos (trecho indexado pelo Google)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://www.dominiosistemas.com.br/solucoes/modulo-busca-nf-e",
+        "o_que_confirma": "Módulo Busca NF-e do Domínio",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://sitecontabil.com.br/utilitarios2/noticias-ler.php?id=15068",
+        "o_que_confirma": "Domínio IA apresentado na SYNERGY 2026: perguntas em linguagem natural, balancetes, relatórios, diagnóstico da reforma tributária (16/10/2026)",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://contaazul.com/contadores/dominio/",
+        "o_que_confirma": "Conta Azul: envio automático para quem usa o Domínio; plano de contas, baixas, lançamentos e notas",
+        "conferido_em": "2026-11-25"
+      },
+      {
+        "url": "https://ajuda.omie.com.br/pt-BR/articles/9001244-importando-os-lancamentos-contabeis-no-sistema-dominio-leiaute-em-lote",
+        "o_que_confirma": "Omie exporta lançamentos contábeis para o importador do Domínio (Lançamentos Contábeis em Lote, TXT)",
+        "conferido_em": "2026-11-25"
+      }
+    ]
+  }
+]
